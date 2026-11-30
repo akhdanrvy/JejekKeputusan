@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>JejakKeputusan — Ingatan kolektif, keputusan jelas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="rail"><a class="brand-mark" href="#" aria-label="JejakKeputusan"><span>j</span></a><div class="rail-rule"></div><a class="rail-icon active" href="#workspace" title="Workspace">▦</a><a class="rail-icon" href="#history" title="Riwayat">◷</a><a class="rail-icon" href="#about" title="Tentang">?</a><div class="rail-bottom"><span class="avatar">A</span></div></aside>
+    <main class="main-area">
+      <header class="topbar"><div class="crumb"><span class="crumb-muted">Workspace</span><span class="crumb-slash">/</span><strong>Panitia Acara Tahunan</strong></div><div class="top-actions"><div class="local-pill"><span class="live-dot"></span>LOCAL WORKSPACE</div><button class="icon-button" id="refresh" title="Muat ulang">↻</button></div></header>
+      <section class="welcome"><div><div class="eyebrow"><span class="eyebrow-line"></span>MEMORI KEPUTUSAN TIM</div><h1>Keputusan jelas.<br><em>Konteks tetap terjaga.</em></h1><p>Jejak rapat, perubahan, dan keputusan yang perlu ditinjau — di satu tempat.</p></div><div class="welcome-stats"><div class="stat"><strong id="stat-meetings">—</strong><span>RAPAT TERCATAT</span></div><div class="stat-divider"></div><div class="stat"><strong id="stat-decisions">—</strong><span>KEPUTUSAN AKTIF</span></div></div></section>
+      <div id="toast" class="toast hidden"></div>
+      <section class="workspace-grid" id="workspace">
+        <section class="panel input-panel"><div class="panel-heading"><div><span class="section-index">01 / MASUKAN</span><h2>Catatan rapat</h2></div><span class="panel-corner">↗</span></div>
+          <form id="upload-form"><label class="dropzone" id="dropzone" for="file-input"><div class="upload-symbol">↑</div><strong>Taruh catatan rapat di sini</strong><span>atau <u>pilih dari komputer</u></span><small>TXT, MD, DOCX · Maks. 20 MB</small><input id="file-input" name="file" type="file" accept=".txt,.md,.docx" required></label>
+            <div class="file-meta hidden" id="file-meta"><span class="file-icon">▤</span><span id="filename"></span><button type="button" id="remove-file" aria-label="Hapus file">×</button></div>
+            <div class="meta-fields"><label>Nama rapat<input id="meeting-title" name="title" placeholder="Mis. Rapat koordinasi #4"></label><label>Tanggal rapat<input id="meeting-date" name="date" type="date"></label></div>
+            <button class="primary-button" type="submit" id="process-button"><span>Proses dengan agen</span><span class="button-arrow">↗</span></button>
+          </form>
+          <div class="subsection-head" id="history"><h3>Riwayat rapat</h3><span id="history-count" class="count-pill">0</span></div><div class="meeting-list" id="meeting-list"></div>
+          <div class="agent-note"><span class="note-spark">✳</span><span><strong>Agen lokal</strong><br>Analisis berjalan melalui Ollama di perangkat ini.</span><span class="model-tag" id="model-tag">OLLAMA</span></div>
+        </section>
+        <section class="panel decisions-panel"><div class="panel-heading"><div><span class="section-index">02 / MEMORI</span><h2>Keputusan tim</h2></div><span class="count-pill" id="decision-count">0</span></div>
+          <div class="decision-legend"><span><i class="legend-dot green"></i>Berlaku</span><span><i class="legend-dot yellow"></i>Konfirmasi</span><span><i class="legend-dot red"></i>Perlu dicek</span></div>
+          <div class="topic-groups" id="topic-groups"></div>
+          <div class="empty-state hidden" id="decisions-empty"><div class="empty-glyph">◎</div><strong>Belum ada keputusan</strong><span>Unggah catatan rapat untuk mulai membangun memori tim.</span></div>
+          <div class="report-footer"><span><span class="report-icon">⌁</span> Ringkasan keputusan aktif dikelompokkan per topik</span><button id="report-toggle">LIHAT RINGKASAN <span>＋</span></button></div><div class="report-drawer hidden" id="report-drawer"></div>
+        </section>
+        <section class="panel alerts-panel"><div class="panel-heading"><div><span class="section-index">03 / TINJAUAN</span><h2>Perlu perhatian</h2></div><span class="alert-count" id="alert-count">0</span></div>
+          <div id="alert-list"></div><div class="empty-alert" id="alerts-empty"><div class="check-ring">✓</div><strong>Semua keputusan selaras</strong><span>Kontradiksi atau perubahan eksplisit akan muncul di sini.</span></div>
+          <div class="confirmation-list" id="confirmation-list"></div>
+          <div class="safety-note"><span>⌑</span><p><strong>Keputusan tetap di tangan Anda.</strong><br>Agen tidak pernah mengganti keputusan lama tanpa konfirmasi.</p></div>
+        </section>
+      </section>
+      <footer class="page-footer"><span>JEJAKKEPUTUSAN <i>·</i> MEMORI RAPAT LOKAL</span><span>BUKAN PENGGANTI PENILAIAN TIM</span></footer>
+    </main>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>
