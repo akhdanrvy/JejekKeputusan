@@ -118,3 +118,97 @@ def hapus_anggota(db, anggota_id):
     hasil = db.execute("DELETE FROM members WHERE id = ?", (anggota_id,))
     if hasil.rowcount == 0:
         raise ValueError("Anggota tidak ditemukan.")
+
+
+# ---------- Perubahan siap diumumkan ----------
+
+# Kolom yang sama untuk peringatan (alerts) dan konfirmasi (confirmations).
+# n = keputusan baru, o = keputusan lama, nm/om = rapat masing-masing.
+_KOLOM_PERUBAHAN = """
+    x.id, x.new_decision_id, x.old_decision_id,
+    n.topic AS topic,
+    n.text AS new_text, nm.title AS new_title, nm.meeting_date AS new_date,
+    o.text AS old_text, om.title AS old_title, om.meeting_date AS old_date
+"""
+
+_GABUNG_PERUBAHAN = """
+    JOIN decisions n ON n.id = x.new_decision_id
+    JOIN meetings nm ON nm.id = n.meeting_id
+    JOIN decisions o ON o.id = x.old_decision_id
+    JOIN meetings om ON om.id = o.meeting_id
+    WHERE x.status = 'Selesai' AND n.status = 'Aktif' AND o.status = 'Digantikan'
+"""
+
+
+def daftar_perubahan(db):
+    """Perubahan siap diumumkan: peringatan/konfirmasi Selesai yang
+    keputusan barunya Aktif dan keputusan lamanya Digantikan."""
+    sql = (
+        f"SELECT 'peringatan' AS sumber, {_KOLOM_PERUBAHAN} FROM alerts x {_GABUNG_PERUBAHAN}"
+        " UNION ALL "
+        f"SELECT 'konfirmasi' AS sumber, {_KOLOM_PERUBAHAN} FROM confirmations x {_GABUNG_PERUBAHAN}"
+        " ORDER BY new_date DESC, topic"
+    )
+
+    perubahan = []
+    for row in db.execute(sql).fetchall():
+        item = dict(row)
+        # Waktu terakhir keputusan ini terkirim (lewat saluran apa pun)
+        terakhir = db.execute(
+            "SELECT MAX(created_at) FROM notifications WHERE decision_id = ? AND status = 'Terkirim'",
+            (item["new_decision_id"],),
+        ).fetchone()[0]
+        item["sudah_diumumkan"] = terakhir is not None
+        item["terakhir_diumumkan"] = terakhir
+        perubahan.append(item)
+    return perubahan
+
+
+def ambil_perubahan(db, decision_id):
+    """Satu perubahan berdasarkan id keputusan baru. Dipakai server untuk validasi."""
+    for item in daftar_perubahan(db):
+        if item["new_decision_id"] == decision_id:
+            return item
+    raise ValueError("Perubahan tidak ditemukan atau belum siap diumumkan.")
+
+
+# ---------- Notifikasi ----------
+
+def catat_notifikasi(db, decision_id, channel, recipient, subject, status, error=""):
+    """Catat satu hasil pengiriman (status: Terkirim / Gagal)."""
+    db.execute(
+        "INSERT INTO notifications (id, decision_id, channel, recipient, subject, status, error)"
+        " VALUES (?, ?, ?, ?, ?, ?, ?)",
+        (uuid.uuid4().hex, decision_id, channel, recipient, subject, status, error),
+    )
+
+
+def sudah_pernah_dikirim(db, decision_id, recipient, channel="email"):
+    """True kalau keputusan ini pernah Terkirim ke penerima ini."""
+    row = db.execute(
+        "SELECT 1 FROM notifications WHERE decision_id = ? AND recipient = ?"
+        " AND channel = ? AND status = 'Terkirim'",
+        (decision_id, recipient, channel),
+    ).fetchone()
+    return row is not None
+
+
+def penerima_terkirim(db, decision_id, channel="email"):
+    """Daftar alamat yang sudah Terkirim untuk keputusan ini."""
+    rows = db.execute(
+        "SELECT DISTINCT recipient FROM notifications WHERE decision_id = ?"
+        " AND channel = ? AND status = 'Terkirim' ORDER BY recipient",
+        (decision_id, channel),
+    ).fetchall()
+    return [r[0] for r in rows]
+
+
+def daftar_notifikasi(db, batas=50):
+    """Riwayat notifikasi terbaru, lengkap dengan topik keputusannya."""
+    rows = db.execute(
+        "SELECT nt.*, d.topic FROM notifications nt"
+        " LEFT JOIN decisions d ON d.id = nt.decision_id"
+        " ORDER BY nt.created_at DESC, nt.rowid DESC LIMIT ?",
+        (batas,),
+    ).fetchall()
+    return [dict(r) for r in rows]

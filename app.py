@@ -20,6 +20,8 @@ from urllib.parse import urlparse
 from xml.etree import ElementTree
 
 from otomasi import data as otomasi_data  # [OTOMASI] tabel dan data anggota tim
+from otomasi import pengumuman as otomasi_pengumuman  # [OTOMASI] draf pengumuman (LLM)
+from otomasi import surel as otomasi_surel  # [OTOMASI] kirim email Gmail
 
 ROOT = Path(__file__).parent
 DB_PATH = Path(os.environ.get("JEJAK_DB", ROOT / "data" / "jejakkeputusan.db"))
@@ -338,6 +340,30 @@ def api_members(path, payload):
         return {"ok": True, "members": otomasi_data.daftar_anggota(db)}
 
 
+# [OTOMASI] Susun draf pengumuman. TIDAK mengirim apa pun.
+def api_announce_draft(payload):
+    decision_id = payload.get("decision_id")
+    db = connect()
+    try:
+        perubahan = otomasi_data.ambil_perubahan(db, decision_id)
+        sudah_terkirim = otomasi_data.penerima_terkirim(db, decision_id)
+    finally:
+        db.close()  # tutup dulu: panggilan LLM bisa lama, database jangan ikut terkunci
+    draf = otomasi_pengumuman.susun_pengumuman(perubahan)
+    return {"ok": True, "draf": draf, "perubahan": perubahan, "sudah_terkirim": sudah_terkirim}
+
+
+# [OTOMASI] Kirim email. Hanya dipanggil oleh tombol "Kirim email" di tampilan.
+def api_announce_email(payload):
+    with connect() as db:
+        decision_id = payload.get("decision_id")
+        otomasi_data.ambil_perubahan(db, decision_id)  # pastikan memang perubahan yang siap diumumkan
+        penerima = otomasi_surel.kumpulkan_penerima(db, payload.get("anggota_ids"), payload.get("email_tambahan"))
+        hasil = otomasi_surel.kirim_email(penerima, payload.get("subjek"), payload.get("isi"), decision_id, db,
+                                          kirim_ulang=bool(payload.get("kirim_ulang")))
+    return {"ok": True, **hasil}
+
+
 class Handler(BaseHTTPRequestHandler):
     def log_message(self,*_): pass
     def send_json(self,code,obj):
@@ -349,6 +375,13 @@ class Handler(BaseHTTPRequestHandler):
         if urlparse(self.path).path == "/api/members":
             with connect() as db:
                 return self.send_json(200, {"members": otomasi_data.daftar_anggota(db)})
+        # [OTOMASI] perubahan siap diumumkan dan riwayat notifikasi
+        if urlparse(self.path).path == "/api/changes":
+            with connect() as db:
+                return self.send_json(200, {"changes": otomasi_data.daftar_perubahan(db)})
+        if urlparse(self.path).path == "/api/notifications":
+            with connect() as db:
+                return self.send_json(200, {"notifications": otomasi_data.daftar_notifikasi(db)})
         path=urlparse(self.path).path
         if path=="/": path="/index.html"
         target=(ROOT/"static"/path.lstrip("/")).resolve()
@@ -373,6 +406,11 @@ class Handler(BaseHTTPRequestHandler):
             # [OTOMASI] tambah / aktif-nonaktif / hapus anggota tim
             elif self.path in ("/api/members", "/api/members/toggle", "/api/members/delete"):
                 return self.send_json(200, api_members(self.path, payload))
+            # [OTOMASI] draf pengumuman dan kirim email
+            elif self.path == "/api/announce/draft":
+                return self.send_json(200, api_announce_draft(payload))
+            elif self.path == "/api/announce/email":
+                return self.send_json(200, api_announce_email(payload))
             else: return self.send_json(404,{"error":"Rute tidak ditemukan."})
             return self.send_json(200,{"ok":True})
         except Exception as exc: return self.send_json(400,{"error":str(exc)})
