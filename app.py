@@ -19,6 +19,8 @@ from pathlib import Path
 from urllib.parse import urlparse
 from xml.etree import ElementTree
 
+from otomasi import data as otomasi_data  # [OTOMASI] tabel dan data anggota tim
+
 ROOT = Path(__file__).parent
 DB_PATH = Path(os.environ.get("JEJAK_DB", ROOT / "data" / "jejakkeputusan.db"))
 OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://localhost:11434")
@@ -58,6 +60,7 @@ def init_db():
           text TEXT NOT NULL
         );
         """)
+        otomasi_data.buat_tabel(db)  # [OTOMASI] tabel baru, aman untuk database lama
         if db.execute("SELECT COUNT(*) FROM meetings").fetchone()[0] == 0:
             _seed(db)
 
@@ -322,6 +325,19 @@ def process_upload(filename, content, meeting_date, title):
     return {"events":events,"count":len(events)}
 
 
+# [OTOMASI] Rute anggota tim. Isi logikanya ada di otomasi/data.py.
+def api_members(path, payload):
+    with connect() as db:
+        if path == "/api/members":
+            otomasi_data.tambah_anggota(db, payload.get("name"), payload.get("email"), payload.get("role"))
+        elif path == "/api/members/toggle":
+            otomasi_data.ubah_aktif_anggota(db, payload.get("id"), bool(payload.get("active")))
+        elif path == "/api/members/delete":
+            otomasi_data.hapus_anggota(db, payload.get("id"))
+        # Kirim balik daftar terbaru supaya tampilan langsung diperbarui
+        return {"ok": True, "members": otomasi_data.daftar_anggota(db)}
+
+
 class Handler(BaseHTTPRequestHandler):
     def log_message(self,*_): pass
     def send_json(self,code,obj):
@@ -329,6 +345,10 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.path.startswith("/api/state"):
             return self.send_json(200,api_state())
+        # [OTOMASI] daftar anggota tim
+        if urlparse(self.path).path == "/api/members":
+            with connect() as db:
+                return self.send_json(200, {"members": otomasi_data.daftar_anggota(db)})
         path=urlparse(self.path).path
         if path=="/": path="/index.html"
         target=(ROOT/"static"/path.lstrip("/")).resolve()
@@ -350,6 +370,9 @@ class Handler(BaseHTTPRequestHandler):
             payload=json.loads(raw or b"{}")
             if self.path=="/api/resolve": resolve_alert(payload)
             elif self.path=="/api/confirm": resolve_confirmation(payload)
+            # [OTOMASI] tambah / aktif-nonaktif / hapus anggota tim
+            elif self.path in ("/api/members", "/api/members/toggle", "/api/members/delete"):
+                return self.send_json(200, api_members(self.path, payload))
             else: return self.send_json(404,{"error":"Rute tidak ditemukan."})
             return self.send_json(200,{"ok":True})
         except Exception as exc: return self.send_json(400,{"error":str(exc)})

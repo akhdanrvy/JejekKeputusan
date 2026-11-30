@@ -1,0 +1,201 @@
+/* Panel "04 / OTOMASI". Semua kelas diawali "oto-" supaya tidak bentrok
+   dengan style.css lama. Warna memakai variabel dari style.css. */
+
+.oto-section {
+  padding: 0 4.1% 34px;
+  margin-top: -14px;
+}
+
+.oto-panel {
+  padding: 20px 20px 20px;
+}
+
+/* ---------- Tab ---------- */
+
+.oto-tabs {
+  display: flex;
+  gap: 4px;
+  border-bottom: 1px solid var(--line);
+  margin: 14px 0 16px;
+  overflow-x: auto;
+}
+
+.oto-tab {
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  padding: 8px 12px;
+  font: 600 12px var(--sans);
+  color: var(--muted);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.oto-tab:hover {
+  color: var(--ink);
+}
+
+.oto-tab.aktif {
+  color: var(--green);
+  border-bottom-color: var(--green);
+}
+
+.oto-kosong {
+  color: var(--muted);
+  font-size: 12px;
+  padding: 10px 0;
+}
+
+/* ---------- Form tambah anggota ---------- */
+
+.oto-form {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr 1fr auto;
+  gap: 10px;
+  align-items: end;
+  margin-bottom: 16px;
+}
+
+.oto-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font: 600 10px var(--sans);
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+
+.oto-form input {
+  height: 34px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 0 10px;
+  font: 400 13px var(--sans);
+  color: var(--ink);
+  background: var(--paper);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.oto-form input:focus {
+  outline: 2px solid var(--green-soft);
+  border-color: var(--green);
+}
+
+.oto-tombol-utama {
+  height: 34px;
+  padding: 0 14px;
+  background: var(--green);
+  color: #fff;
+  border: 0;
+  border-radius: 4px;
+  font: 600 12px var(--sans);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.oto-tombol-utama:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+/* ---------- Tabel anggota ---------- */
+
+/* Tabel boleh digeser ke samping di layar sempit tanpa menggeser halaman */
+.oto-tabel-wadah {
+  overflow-x: auto;
+}
+
+.oto-tabel {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  color: var(--ink);
+}
+
+.oto-tabel th {
+  text-align: left;
+  font: 600 10px var(--sans);
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.oto-tabel td {
+  padding: 10px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
+
+.oto-nonaktif td {
+  color: var(--muted);
+}
+
+.oto-status {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 11px;
+  background: var(--canvas);
+  color: var(--muted);
+}
+
+.oto-status.aktif {
+  background: var(--green-soft);
+  color: var(--green);
+}
+
+.oto-tanda {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-size: 10px;
+  background: var(--yellow-soft);
+  color: var(--yellow);
+}
+
+.oto-aksi {
+  white-space: nowrap;
+}
+
+.oto-aksi button {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 4px 10px;
+  font: 500 11px var(--sans);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.oto-aksi button:hover {
+  border-color: var(--green);
+  color: var(--green);
+}
+
+.oto-aksi .oto-hapus:hover {
+  border-color: var(--red);
+  color: var(--red);
+  background: var(--red-soft);
+}
+
+/* ---------- Layar sempit ---------- */
+
+@media (max-width: 760px) {
+  .oto-section {
+    padding: 0 12px 26px;
+    margin-top: -16px;
+  }
+
+  .oto-panel {
+    padding: 16px 15px;
+  }
+
+  .oto-form {
+    grid-template-columns: 1fr;
+  }
+}
