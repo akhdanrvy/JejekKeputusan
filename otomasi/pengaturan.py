@@ -79,6 +79,9 @@ FOLDER_RAHASIA = ROOT / "rahasia"
 FILE_CREDENTIALS = FOLDER_RAHASIA / "credentials.json"
 FILE_TOKEN = FOLDER_RAHASIA / "token.json"
 
+# Izin Google yang diminta: hanya mengelola acara kalender (bukan seluruh akun)
+SCOPE_KALENDER = ["https://www.googleapis.com/auth/calendar.events"]
+
 # Folder pemantau catatan (dibuat nanti di Tahap 4)
 FOLDER_MASUK = ROOT / "data" / "catatan_masuk"
 FOLDER_DIPROSES = ROOT / "data" / "catatan_diproses"

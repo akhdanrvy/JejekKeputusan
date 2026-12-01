@@ -261,6 +261,7 @@
         perubahan: hasil.perubahan,
         draf: hasil.draf,
         sudah_terkirim: hasil.sudah_terkirim,
+        kalender: hasil.kalender,
       };
     } catch (err) {
       pesan(err.message, true);
@@ -343,13 +344,13 @@
 
       <div class="oto-pratinjau-isi">
         <div class="oto-kolom">
-          <h4>Penerima</h4>
+          <h4>Penerima / peserta</h4>
           <div class="oto-daftar-centang">${daftarCentang}</div>
           <label class="oto-isian">Email tambahan (pisahkan dengan koma)
             <input id="oto-p-tambahan" placeholder="nama+tamu@gmail.com">
           </label>
 
-          <h4>Data acara <small>(dipakai untuk kalender di tahap berikutnya)</small></h4>
+          <h4>Data acara <small>(untuk Google Calendar dan file .ics)</small></h4>
           <label class="oto-centang"><input type="checkbox" id="oto-p-ada-acara" ${acara.ada_acara ? 'checked' : ''}> Ada acara</label>
           <label class="oto-isian">Judul<input id="oto-p-judul" value="${escapeHtml(acara.judul)}"></label>
           <div class="oto-baris">
@@ -358,6 +359,14 @@
             <label class="oto-isian">Selesai<input id="oto-p-jam-selesai" type="time" value="${escapeHtml(acara.jam_selesai)}"></label>
           </div>
           <label class="oto-isian">Lokasi<input id="oto-p-lokasi" value="${escapeHtml(acara.lokasi)}"></label>
+          <p class="oto-info">Tanpa jam = acara sehari penuh. Jam selesai kosong = jam mulai + 2 jam.</p>
+
+          <div id="oto-p-info-kalender">${infoKalender()}</div>
+          <div class="oto-tombol-baris">
+            <button type="button" class="oto-tombol-utama" id="oto-p-kalender">Perbarui Google Calendar</button>
+            <button type="button" class="oto-tombol-kecil" id="oto-p-ics">Unduh .ics</button>
+          </div>
+          <div id="oto-p-hasil-kalender"></div>
         </div>
 
         <div class="oto-kolom">
@@ -365,6 +374,8 @@
           <label class="oto-isian">Isi email<textarea id="oto-p-isi" rows="11">${escapeHtml(d.isi)}</textarea></label>
 
           <div id="oto-p-peringatan" class="oto-peringatan hidden"></div>
+          <label class="oto-centang"><input type="checkbox" id="oto-p-lampir-ics"> Lampirkan .ics ke email</label>
+          <p class="oto-info">Tidak perlu kalau sudah memakai Google Calendar (peserta bisa mendapat dua entri).</p>
           <button type="button" class="oto-tombol-utama" id="oto-p-kirim">Kirim email</button>
           <div id="oto-p-hasil"></div>
         </div>
@@ -372,6 +383,48 @@
     `;
 
     perbaruiPeringatan();
+    perbaruiTombolKalender();
+  }
+
+  // Keterangan kalau acara kalender sudah pernah dibuat untuk perubahan ini
+  function infoKalender() {
+    const k = pratinjau.kalender;
+    if (!k) {
+      return '<p class="oto-info">Belum ada acara Google Calendar. Tombol akan membuat acara baru dan mengirim undangan ke peserta.</p>';
+    }
+    return `
+      <p class="oto-info oto-info-kuat">
+        Acara kalender sudah ada (${escapeHtml(formatTanggal(k.event_date))}, diperbarui ${escapeHtml(formatWaktu(k.updated_at))}).
+        Tombol akan memperbarui acara yang sama dan mengirim pembaruan ke peserta.
+        Peserta yang tidak dicentang akan dikeluarkan dari undangan.
+      </p>
+    `;
+  }
+
+  // Data acara dari isian pratinjau (bisa sudah diedit)
+  function bacaAcara() {
+    return {
+      ada_acara: document.getElementById('oto-p-ada-acara').checked,
+      judul: document.getElementById('oto-p-judul').value,
+      tanggal: document.getElementById('oto-p-tanggal').value,
+      jam_mulai: document.getElementById('oto-p-jam-mulai').value,
+      jam_selesai: document.getElementById('oto-p-jam-selesai').value,
+      lokasi: document.getElementById('oto-p-lokasi').value,
+    };
+  }
+
+  // Tombol kalender/ics hanya aktif kalau "Ada acara" dicentang dan tanggal terisi
+  function perbaruiTombolKalender() {
+    const acara = bacaAcara();
+    const siap = acara.ada_acara && acara.tanggal !== '';
+    document.getElementById('oto-p-kalender').disabled = !siap || alamatTerpilih().length === 0;
+    document.getElementById('oto-p-ics').disabled = !siap;
+
+    const lampir = document.getElementById('oto-p-lampir-ics');
+    lampir.disabled = !siap;
+    if (!siap) {
+      lampir.checked = false;
+    }
   }
 
   // Alamat yang sedang dipilih (anggota tercentang + email tambahan)
@@ -424,16 +477,30 @@
 
   // Setiap isian berubah, periksa ulang peringatan
   document.getElementById('oto-pratinjau').addEventListener('change', function (e) {
+    if (!pratinjau) {
+      return;
+    }
+    if (e.target.id === 'oto-p-lampir-ics') {
+      return;
+    }
     if (e.target.id !== 'oto-p-kirim-ulang') {
       perbaruiPeringatan();
+      perbaruiTombolKalender();
       return;
     }
     const tombolKirim = document.getElementById('oto-p-kirim');
     tombolKirim.disabled = alamatTerpilih().length === 0 || !e.target.checked;
   });
   document.getElementById('oto-pratinjau').addEventListener('input', function (e) {
+    if (!pratinjau) {
+      return;
+    }
     if (e.target.id === 'oto-p-tambahan') {
       perbaruiPeringatan();
+      perbaruiTombolKalender();
+    }
+    if (e.target.id === 'oto-p-tanggal') {
+      perbaruiTombolKalender();
     }
   });
 
@@ -444,6 +511,16 @@
       pratinjau = null;
       gambarPratinjau();
       gambarPerubahan();
+      return;
+    }
+
+    if (e.target.id === 'oto-p-kalender') {
+      await perbaruiKalender(e.target);
+      return;
+    }
+
+    if (e.target.id === 'oto-p-ics') {
+      await unduhIcs(e.target);
       return;
     }
 
@@ -466,6 +543,8 @@
       subjek: document.getElementById('oto-p-subjek').value,
       isi: document.getElementById('oto-p-isi').value,
       kirim_ulang: centangKirimUlang ? centangKirimUlang.checked : false,
+      lampirkan_ics: document.getElementById('oto-p-lampir-ics').checked,
+      acara: bacaAcara(),
     };
 
     tombol.disabled = true;
@@ -501,6 +580,98 @@
       perbaruiPeringatan();
     }
   });
+
+  // ---------- Google Calendar (hanya dari tombol "Perbarui Google Calendar") ----------
+
+  function anggotaTercentang() {
+    const ids = [];
+    document.querySelectorAll('input[name="oto-p-anggota"]:checked').forEach(function (kotak) {
+      ids.push(kotak.value);
+    });
+    return ids;
+  }
+
+  async function perbaruiKalender(tombol) {
+    const kotakHasil = document.getElementById('oto-p-hasil-kalender');
+    kotakHasil.innerHTML = '';
+    tombol.disabled = true;
+    tombol.textContent = 'Menghubungi Google Calendar…';
+
+    try {
+      const hasil = await panggilApi('/api/announce/calendar', {
+        decision_id: pratinjau.perubahan.new_decision_id,
+        anggota_ids: anggotaTercentang(),
+        email_tambahan: document.getElementById('oto-p-tambahan').value,
+        acara: bacaAcara(),
+      });
+
+      const kataAksi = { 'dibuat': 'Acara dibuat', 'diperbarui': 'Acara diperbarui', 'dibuat ulang': 'Acara dibuat ulang (yang lama sudah dihapus)' };
+      const daftarGagal = hasil.gagal.map(function (g) {
+        return `<li class="gagal">✕ ${escapeHtml(g.email)} · ${escapeHtml(g.pesan)}</li>`;
+      }).join('');
+      const link = hasil.link
+        ? `<a href="${escapeHtml(hasil.link)}" target="_blank" rel="noopener">Buka di Google Calendar ↗</a>`
+        : '';
+
+      kotakHasil.innerHTML = `
+        <div class="oto-hasil">
+          <strong>${escapeHtml(kataAksi[hasil.aksi] || hasil.aksi)}.</strong> ${link}
+          <div>Peserta: ${escapeHtml(hasil.peserta.join(', '))}</div>
+          ${daftarGagal ? `<ul>${daftarGagal}</ul>` : ''}
+        </div>
+      `;
+      pesan(kataAksi[hasil.aksi] || 'Kalender diperbarui.');
+
+      // Sekarang acara sudah ada: tombol berikutnya akan memperbarui acara yang sama
+      const acara = bacaAcara();
+      pratinjau.kalender = { event_date: acara.tanggal, updated_at: new Date().toISOString().slice(0, 19).replace('T', ' ') };
+      document.getElementById('oto-p-info-kalender').innerHTML = infoKalender();
+      await muatPengumuman();
+    } catch (err) {
+      kotakHasil.innerHTML = `<div class="oto-peringatan">${escapeHtml(err.message)}</div>`;
+      pesan(err.message, true);
+    } finally {
+      tombol.textContent = 'Perbarui Google Calendar';
+      perbaruiTombolKalender();
+    }
+  }
+
+  // ---------- Unduh .ics ----------
+
+  async function unduhIcs(tombol) {
+    const acara = bacaAcara();
+    const alamat = '/api/announce/ics?' + new URLSearchParams({
+      decision_id: pratinjau.perubahan.new_decision_id,
+      judul: acara.judul,
+      tanggal: acara.tanggal,
+      jam_mulai: acara.jam_mulai,
+      jam_selesai: acara.jam_selesai,
+      lokasi: acara.lokasi,
+    }).toString();
+
+    tombol.disabled = true;
+    try {
+      const res = await fetch(alamat);
+      if (!res.ok) {
+        const json = await res.json();
+        throw new Error(json.error || 'Gagal membuat file .ics.');
+      }
+      // Simpan sebagai file acara.ics lewat tautan sementara
+      const berkas = await res.blob();
+      const url = URL.createObjectURL(berkas);
+      const tautan = document.createElement('a');
+      tautan.href = url;
+      tautan.download = 'acara.ics';
+      document.body.appendChild(tautan);
+      tautan.click();
+      tautan.remove();
+      URL.revokeObjectURL(url);
+    } catch (err) {
+      pesan(err.message, true);
+    } finally {
+      perbaruiTombolKalender();
+    }
+  }
 
   function gambarHasilKirim(hasil) {
     const baris = [];

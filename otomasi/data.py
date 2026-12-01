@@ -203,6 +203,74 @@ def penerima_terkirim(db, decision_id, channel="email"):
     return [r[0] for r in rows]
 
 
+# ---------- Acara kalender ----------
+
+def akar_keputusan(db, decision_id):
+    """Telusuri rantai perubahan ke belakang (baru -> lama -> lebih lama).
+
+    Hasil: (id keputusan paling awal, jumlah langkah).
+    Dipakai untuk UID .ics yang tetap sama walau keputusannya berganti
+    (13 Des -> 20 Des -> 27 Des tetap satu acara).
+    """
+    sekarang = decision_id
+    langkah = 0
+    sudah_dilihat = {decision_id}
+    while True:
+        row = db.execute(
+            "SELECT old_decision_id FROM alerts WHERE new_decision_id = ? AND status = 'Selesai'"
+            " UNION ALL "
+            "SELECT old_decision_id FROM confirmations WHERE new_decision_id = ? AND status = 'Selesai'",
+            (sekarang, sekarang),
+        ).fetchone()
+        if row is None or row[0] in sudah_dilihat:
+            return sekarang, langkah
+        sekarang = row[0]
+        sudah_dilihat.add(sekarang)
+        langkah += 1
+
+
+def cari_acara_kalender(db, decision_ids):
+    """Cari baris calendar_events untuk salah satu keputusan (urutan = prioritas)."""
+    for decision_id in decision_ids:
+        if not decision_id:
+            continue
+        row = db.execute(
+            "SELECT * FROM calendar_events WHERE decision_id = ? ORDER BY updated_at DESC LIMIT 1",
+            (decision_id,),
+        ).fetchone()
+        if row:
+            return dict(row)
+    return None
+
+
+def simpan_acara_kalender(db, id_baris, decision_id, google_event_id, acara, peserta):
+    """Buat atau perbarui baris calendar_events.
+
+    Kalau id_baris diisi, baris lama diperbarui dan decision_id-nya
+    dipindah ke keputusan baru. Kalau kosong, baris baru dibuat.
+    """
+    nilai = (
+        decision_id, google_event_id, acara["judul"], acara["tanggal"],
+        acara["jam_mulai"], acara["jam_selesai"], acara["lokasi"], ", ".join(peserta),
+    )
+    if id_baris:
+        db.execute(
+            "UPDATE calendar_events SET decision_id = ?, google_event_id = ?, title = ?, event_date = ?,"
+            " start_time = ?, end_time = ?, location = ?, attendees = ?, updated_at = CURRENT_TIMESTAMP"
+            " WHERE id = ?",
+            nilai + (id_baris,),
+        )
+        return id_baris
+
+    id_baru = uuid.uuid4().hex
+    db.execute(
+        "INSERT INTO calendar_events (decision_id, google_event_id, title, event_date,"
+        " start_time, end_time, location, attendees, id) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+        nilai + (id_baru,),
+    )
+    return id_baru
+
+
 def daftar_notifikasi(db, batas=50):
     """Riwayat notifikasi terbaru, lengkap dengan topik keputusannya."""
     rows = db.execute(

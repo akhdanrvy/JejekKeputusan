@@ -507,6 +507,42 @@
   color: var(--red);
 }
 
+/* Kalender dan .ics */
+.oto-info {
+  font-size: 11px;
+  color: var(--muted);
+  margin: 0 0 8px;
+  line-height: 1.45;
+}
+
+.oto-info-kuat {
+  color: var(--green);
+  background: var(--green-soft);
+  border-radius: 4px;
+  padding: 6px 8px;
+}
+
+.oto-tombol-baris {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.oto-tombol-baris .oto-tombol-utama {
+  width: auto;
+}
+
+.oto-tombol-kecil:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.oto-hasil a {
+  color: var(--green);
+  font-weight: 600;
+}
+
 .oto-keterangan {
   color: var(--red);
   font-size: 12px;

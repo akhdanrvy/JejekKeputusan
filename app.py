@@ -22,6 +22,8 @@ from xml.etree import ElementTree
 from otomasi import data as otomasi_data  # [OTOMASI] tabel dan data anggota tim
 from otomasi import pengumuman as otomasi_pengumuman  # [OTOMASI] draf pengumuman (LLM)
 from otomasi import surel as otomasi_surel  # [OTOMASI] kirim email Gmail
+from otomasi import kalender as otomasi_kalender  # [OTOMASI] Google Calendar + .ics (library Google opsional)
+from urllib.parse import parse_qs  # [OTOMASI] membaca ?decision_id=... untuk unduhan .ics
 
 ROOT = Path(__file__).parent
 DB_PATH = Path(os.environ.get("JEJAK_DB", ROOT / "data" / "jejakkeputusan.db"))
@@ -347,10 +349,20 @@ def api_announce_draft(payload):
     try:
         perubahan = otomasi_data.ambil_perubahan(db, decision_id)
         sudah_terkirim = otomasi_data.penerima_terkirim(db, decision_id)
+        # Acara kalender yang sudah ada (untuk keputusan baru atau lama), kalau ada
+        kalender = otomasi_data.cari_acara_kalender(db, [decision_id, perubahan["old_decision_id"]])
     finally:
         db.close()  # tutup dulu: panggilan LLM bisa lama, database jangan ikut terkunci
     draf = otomasi_pengumuman.susun_pengumuman(perubahan)
-    return {"ok": True, "draf": draf, "perubahan": perubahan, "sudah_terkirim": sudah_terkirim}
+    return {"ok": True, "draf": draf, "perubahan": perubahan, "sudah_terkirim": sudah_terkirim,
+            "kalender": kalender}
+
+
+# [OTOMASI] Buat teks .ics untuk satu perubahan (UID tetap sepanjang rantai keputusan).
+def buat_ics_perubahan(db, decision_id, acara):
+    uid, urutan = otomasi_kalender.uid_acara(db, decision_id)
+    keterangan = otomasi_kalender.keterangan_keputusan(db, decision_id)
+    return otomasi_kalender.buat_ics(acara, uid, urutan, keterangan)
 
 
 # [OTOMASI] Kirim email. Hanya dipanggil oleh tombol "Kirim email" di tampilan.
@@ -359,9 +371,34 @@ def api_announce_email(payload):
         decision_id = payload.get("decision_id")
         otomasi_data.ambil_perubahan(db, decision_id)  # pastikan memang perubahan yang siap diumumkan
         penerima = otomasi_surel.kumpulkan_penerima(db, payload.get("anggota_ids"), payload.get("email_tambahan"))
+        lampiran = None
+        if payload.get("lampirkan_ics"):
+            lampiran = buat_ics_perubahan(db, decision_id, payload.get("acara"))
         hasil = otomasi_surel.kirim_email(penerima, payload.get("subjek"), payload.get("isi"), decision_id, db,
-                                          kirim_ulang=bool(payload.get("kirim_ulang")))
+                                          lampiran_ics=lampiran, kirim_ulang=bool(payload.get("kirim_ulang")))
     return {"ok": True, **hasil}
+
+
+# [OTOMASI] Perbarui Google Calendar. Hanya dipanggil oleh tombol "Perbarui Google Calendar".
+def api_announce_calendar(payload):
+    with connect() as db:
+        decision_id = payload.get("decision_id")
+        perubahan = otomasi_data.ambil_perubahan(db, decision_id)  # keputusan lama diambil server
+        peserta = otomasi_surel.kumpulkan_penerima(db, payload.get("anggota_ids"), payload.get("email_tambahan"))
+        hasil = otomasi_kalender.sinkron_kalender(db, decision_id, perubahan["old_decision_id"],
+                                                  payload.get("acara"), peserta)
+    return {"ok": True, **hasil}
+
+
+# [OTOMASI] Unduh .ics. Data acara ikut di alamat karena bisa sudah diedit di pratinjau.
+def api_announce_ics(query):
+    nilai = {kunci: isi[0] for kunci, isi in parse_qs(query).items()}
+    acara = {"ada_acara": True, "judul": nilai.get("judul", ""), "tanggal": nilai.get("tanggal", ""),
+             "jam_mulai": nilai.get("jam_mulai", ""), "jam_selesai": nilai.get("jam_selesai", ""),
+             "lokasi": nilai.get("lokasi", "")}
+    with connect() as db:
+        otomasi_data.ambil_perubahan(db, nilai.get("decision_id"))
+        return buat_ics_perubahan(db, nilai.get("decision_id"), acara).encode("utf-8")
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -382,6 +419,18 @@ class Handler(BaseHTTPRequestHandler):
         if urlparse(self.path).path == "/api/notifications":
             with connect() as db:
                 return self.send_json(200, {"notifications": otomasi_data.daftar_notifikasi(db)})
+        # [OTOMASI] unduh file .ics
+        if urlparse(self.path).path == "/api/announce/ics":
+            try:
+                isi_ics = api_announce_ics(urlparse(self.path).query)
+            except Exception as exc:
+                return self.send_json(400, {"error": str(exc)})
+            self.send_response(200)
+            self.send_header("Content-Type", "text/calendar; charset=utf-8")
+            self.send_header("Content-Disposition", 'attachment; filename="acara.ics"')
+            self.send_header("Content-Length", str(len(isi_ics)))
+            self.end_headers()
+            return self.wfile.write(isi_ics)
         path=urlparse(self.path).path
         if path=="/": path="/index.html"
         target=(ROOT/"static"/path.lstrip("/")).resolve()
@@ -411,6 +460,9 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send_json(200, api_announce_draft(payload))
             elif self.path == "/api/announce/email":
                 return self.send_json(200, api_announce_email(payload))
+            # [OTOMASI] Google Calendar
+            elif self.path == "/api/announce/calendar":
+                return self.send_json(200, api_announce_calendar(payload))
             else: return self.send_json(404,{"error":"Rute tidak ditemukan."})
             return self.send_json(200,{"ok":True})
         except Exception as exc: return self.send_json(400,{"error":str(exc)})
