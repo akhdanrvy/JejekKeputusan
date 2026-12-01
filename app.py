@@ -24,6 +24,8 @@ from otomasi import pengumuman as otomasi_pengumuman  # [OTOMASI] draf pengumuma
 from otomasi import surel as otomasi_surel  # [OTOMASI] kirim email Gmail
 from otomasi import kalender as otomasi_kalender  # [OTOMASI] Google Calendar + .ics (library Google opsional)
 from urllib.parse import parse_qs  # [OTOMASI] membaca ?decision_id=... untuk unduhan .ics
+import threading  # [OTOMASI] kunci bersama unggahan manual + pemantau folder
+from otomasi import pemantau as otomasi_pemantau  # [OTOMASI] pemantau folder catatan_masuk
 
 ROOT = Path(__file__).parent
 DB_PATH = Path(os.environ.get("JEJAK_DB", ROOT / "data" / "jejakkeputusan.db"))
@@ -401,6 +403,28 @@ def api_announce_ics(query):
         return buat_ics_perubahan(db, nilai.get("decision_id"), acara).encode("utf-8")
 
 
+# [OTOMASI] Satu kunci untuk SEMUA pemrosesan catatan: unggahan manual dan pemantau folder
+# tidak boleh berjalan bersamaan (keduanya memanggil LLM dan menulis ke database).
+KUNCI_PROSES = threading.Lock()
+BATAS_TUNGGU_KUNCI = 300  # detik
+
+
+# [OTOMASI] process_upload yang sama, tetapi menunggu giliran memegang kunci dulu.
+def process_upload_terkunci(filename, content, meeting_date, title):
+    if not KUNCI_PROSES.acquire(timeout=BATAS_TUNGGU_KUNCI):
+        raise ValueError("Masih ada catatan lain yang sedang diproses (pemantau folder). Coba lagi sebentar.")
+    try:
+        return process_upload(filename, content, meeting_date, title)
+    finally:
+        KUNCI_PROSES.release()
+
+
+# [OTOMASI] Status pemantau + riwayat folder masuk.
+def api_inbox():
+    with connect() as db:
+        return {"status": otomasi_pemantau.status(), "files": otomasi_data.daftar_inbox(db)}
+
+
 class Handler(BaseHTTPRequestHandler):
     def log_message(self,*_): pass
     def send_json(self,code,obj):
@@ -431,6 +455,9 @@ class Handler(BaseHTTPRequestHandler):
             self.send_header("Content-Length", str(len(isi_ics)))
             self.end_headers()
             return self.wfile.write(isi_ics)
+        # [OTOMASI] status pemantau folder dan riwayatnya
+        if urlparse(self.path).path == "/api/inbox":
+            return self.send_json(200, api_inbox())
         path=urlparse(self.path).path
         if path=="/": path="/index.html"
         target=(ROOT/"static"/path.lstrip("/")).resolve()
@@ -445,7 +472,7 @@ class Handler(BaseHTTPRequestHandler):
                 parts={part.get_param("name",header="content-disposition"):part for part in message.iter_parts()}
                 filepart=parts.get("file")
                 if filepart is None or not filepart.get_filename(): raise ValueError("Pilih file catatan rapat terlebih dahulu.")
-                result=process_upload(filepart.get_filename(),filepart.get_payload(decode=True),
+                result=process_upload_terkunci(filepart.get_filename(),filepart.get_payload(decode=True),
                   parts.get("date").get_content().strip() if parts.get("date") else "",
                   parts.get("title").get_content().strip() if parts.get("title") else "")
                 return self.send_json(200,{"ok":True,**result})
@@ -463,6 +490,17 @@ class Handler(BaseHTTPRequestHandler):
             # [OTOMASI] Google Calendar
             elif self.path == "/api/announce/calendar":
                 return self.send_json(200, api_announce_calendar(payload))
+            # [OTOMASI] pemantau folder: saklar dan "Cek sekarang"
+            elif self.path == "/api/inbox/toggle":
+                if payload.get("aktif"):
+                    otomasi_pemantau.nyalakan()
+                else:
+                    otomasi_pemantau.matikan()
+                return self.send_json(200, {"ok": True, **api_inbox()})
+            elif self.path == "/api/inbox/check":
+                # process_upload ASLI: kuncinya dipegang oleh proses_satu sendiri
+                hasil = otomasi_pemantau.proses_satu(process_upload, KUNCI_PROSES, connect)
+                return self.send_json(200, {"ok": True, "hasil": hasil, **api_inbox()})
             else: return self.send_json(404,{"error":"Rute tidak ditemukan."})
             return self.send_json(200,{"ok":True})
         except Exception as exc: return self.send_json(400,{"error":str(exc)})
@@ -470,6 +508,7 @@ class Handler(BaseHTTPRequestHandler):
 
 if __name__=="__main__":
     init_db()
+    otomasi_pemantau.mulai_thread(process_upload, KUNCI_PROSES, connect)  # [OTOMASI] saklar default MATI
     port=int(os.environ.get("PORT","7860"))
     print(f"JejakKeputusan berjalan di http://127.0.0.1:{port} | Ollama: {OLLAMA_URL} ({OLLAMA_MODEL})")
     ThreadingHTTPServer(("127.0.0.1",port),Handler).serve_forever()

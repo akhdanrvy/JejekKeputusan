@@ -543,6 +543,104 @@
   font-weight: 600;
 }
 
+/* ---------- Tab Folder masuk ---------- */
+
+.oto-folder-kepala {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.oto-folder-kepala .oto-tombol-utama {
+  width: auto;
+}
+
+/* Saklar: checkbox asli disembunyikan, diganti jalur hijau */
+.oto-saklar {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font: 600 13px var(--sans);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.oto-saklar input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.oto-saklar-jalur {
+  position: relative;
+  width: 36px;
+  height: 20px;
+  border-radius: 10px;
+  background: var(--line);
+  transition: background .15s;
+  flex-shrink: 0;
+}
+
+.oto-saklar-jalur::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--paper);
+  box-shadow: 0 1px 2px #0003;
+  transition: transform .15s;
+}
+
+.oto-saklar input:checked + .oto-saklar-jalur {
+  background: var(--green);
+}
+
+.oto-saklar input:checked + .oto-saklar-jalur::after {
+  transform: translateX(16px);
+}
+
+.oto-saklar input:focus-visible + .oto-saklar-jalur {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+.oto-status-pantau {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--ink);
+  background: var(--canvas);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+}
+
+.oto-memproses {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--green);
+}
+
+.oto-info code {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  background: var(--canvas);
+  padding: 1px 4px;
+  border-radius: 3px;
+  word-break: break-all;
+}
+
 .oto-keterangan {
   color: var(--red);
   font-size: 12px;

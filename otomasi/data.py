@@ -271,6 +271,40 @@ def simpan_acara_kalender(db, id_baris, decision_id, google_event_id, acara, pes
     return id_baru
 
 
+# ---------- Folder masuk ----------
+
+def catat_inbox(db, filename, meeting_id, meeting_date, status, message):
+    """Catat hasil pemrosesan satu file dari folder catatan_masuk."""
+    db.execute(
+        "INSERT INTO inbox_files (id, filename, meeting_id, meeting_date, status, message)"
+        " VALUES (?, ?, ?, ?, ?, ?)",
+        (uuid.uuid4().hex, filename, meeting_id, meeting_date, status, message),
+    )
+
+
+def daftar_inbox(db, batas=50):
+    """Riwayat folder masuk terbaru, lengkap dengan judul rapat (kalau berhasil)."""
+    rows = db.execute(
+        "SELECT f.*, m.title AS meeting_title FROM inbox_files f"
+        " LEFT JOIN meetings m ON m.id = f.meeting_id"
+        " ORDER BY f.created_at DESC, f.rowid DESC LIMIT ?",
+        (batas,),
+    ).fetchall()
+    return [dict(r) for r in rows]
+
+
+def rapat_terbaru_dari_file(db, filename):
+    """ID rapat terakhir yang dibuat dari file ini.
+
+    process_upload tidak mengembalikan ID rapat, jadi dicari lewat kolom source.
+    Aman karena dipanggil selagi kunci proses masih dipegang.
+    """
+    row = db.execute(
+        "SELECT id FROM meetings WHERE source = ? ORDER BY rowid DESC LIMIT 1", (filename,)
+    ).fetchone()
+    return row[0] if row else None
+
+
 def daftar_notifikasi(db, batas=50):
     """Riwayat notifikasi terbaru, lengkap dengan topik keputusannya."""
     rows = db.execute(

@@ -122,7 +122,32 @@
       </div>
 
       <div class="oto-tab-isi" data-isi="folder">
-        <p class="oto-kosong">Pemantau folder catatan_masuk akan tampil di sini. Akan tersedia di tahap berikutnya.</p>
+        <div class="oto-folder-kepala">
+          <label class="oto-saklar">
+            <input type="checkbox" id="oto-saklar-pantau">
+            <span class="oto-saklar-jalur"></span>
+            Pantau folder otomatis
+          </label>
+          <button type="button" class="oto-tombol-utama" id="oto-cek-sekarang">Cek sekarang</button>
+        </div>
+        <div id="oto-status-pantau" class="oto-status-pantau"></div>
+        <p class="oto-info">
+          Taruh catatan rapat di <code id="oto-folder-masuk">data\\catatan_masuk</code> dengan nama
+          <code>YYYY-MM-DD_nama-rapat.txt</code> (mis. <code>2026-12-01_rapat-panitia-4.txt</code>; .md dan .docx juga bisa).
+          Satu file diproses per giliran, tanggal paling lama dulu. Pemantau tidak mengirim email atau undangan kalender.
+        </p>
+
+        <div class="oto-subjudul">
+          <h3>Riwayat folder masuk</h3>
+        </div>
+        <div class="oto-tabel-wadah">
+          <table class="oto-tabel">
+            <thead>
+              <tr><th>Waktu</th><th>File</th><th>Tanggal rapat</th><th>Rapat</th><th>Status</th><th>Pesan</th></tr>
+            </thead>
+            <tbody id="oto-riwayat-inbox"></tbody>
+          </table>
+        </div>
       </div>
     </section>
   `;
@@ -706,6 +731,139 @@
   }
 
   // =====================================================================
+  // TAB FOLDER MASUK
+  // =====================================================================
+
+  const JEDA_MUAT_ULANG = 15000; // 15 detik saat pemantau aktif
+  let pengulangInbox = null;
+
+  function gambarStatusPantau(s) {
+    document.getElementById('oto-saklar-pantau').checked = s.aktif;
+    document.getElementById('oto-folder-masuk').textContent = s.folder_masuk;
+
+    const bagian = [];
+    if (s.aktif) {
+      bagian.push(`<span class="oto-lencana hijau">Aktif</span> cek setiap ${escapeHtml(s.interval)} detik`);
+    } else {
+      bagian.push('<span class="oto-lencana">Mati</span>');
+    }
+    if (s.terakhir_cek) {
+      const jam = new Date(s.terakhir_cek).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      bagian.push(`terakhir dicek ${escapeHtml(jam)}`);
+    }
+    bagian.push(`antrean ${escapeHtml(s.jumlah_antrean)} file`);
+
+    let html = `<div>${bagian.join(' · ')}</div>`;
+    if (s.sedang_memproses) {
+      html += `<div class="oto-memproses"><span class="oto-putar"></span> Sedang memproses: ${escapeHtml(s.sedang_memproses)}…</div>`;
+    }
+    if (s.hasil_terakhir) {
+      const h = s.hasil_terakhir;
+      const warna = h.status === 'Diproses' ? 'hijau' : 'merah';
+      html += `<div>Hasil terakhir: <span class="oto-lencana ${warna}">${escapeHtml(h.status)}</span> ${escapeHtml(h.file || '')} · ${escapeHtml(h.pesan)}</div>`;
+    }
+    if (!s.thread_berjalan) {
+      html += '<div class="oto-info">Thread pemantau belum berjalan (aplikasi tidak dijalankan lewat python app.py). Tombol "Cek sekarang" tetap bisa dipakai.</div>';
+    }
+    document.getElementById('oto-status-pantau').innerHTML = html;
+  }
+
+  function gambarRiwayatInbox(files) {
+    const tbody = document.getElementById('oto-riwayat-inbox');
+    if (files.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="6" class="oto-kosong">Belum ada file yang diproses dari folder masuk.</td></tr>';
+      return;
+    }
+    tbody.innerHTML = files.map(function (f) {
+      const warna = f.status === 'Diproses' ? 'hijau' : 'merah';
+      return `
+        <tr>
+          <td>${escapeHtml(formatWaktu(f.created_at))}</td>
+          <td>${escapeHtml(f.filename)}</td>
+          <td>${f.meeting_date ? escapeHtml(formatTanggal(f.meeting_date)) : '-'}</td>
+          <td>${escapeHtml(f.meeting_title || '-')}</td>
+          <td><span class="oto-lencana ${warna}">${escapeHtml(f.status)}</span></td>
+          <td class="${f.status === 'Gagal' ? 'oto-keterangan' : ''}">${escapeHtml(f.message)}</td>
+        </tr>
+      `;
+    }).join('');
+  }
+
+  // Muat ulang otomatis hanya selama pemantau aktif
+  function aturPengulang(aktif) {
+    if (aktif && !pengulangInbox) {
+      pengulangInbox = setInterval(async function () {
+        // loadState() lama menggambar ulang tiga panel; pembungkus di atas ikut memuat Pengumuman
+        if (typeof loadState === 'function') {
+          await loadState();
+        }
+        await muatInbox();
+      }, JEDA_MUAT_ULANG);
+    }
+    if (!aktif && pengulangInbox) {
+      clearInterval(pengulangInbox);
+      pengulangInbox = null;
+    }
+  }
+
+  function terapkanInbox(hasil) {
+    gambarStatusPantau(hasil.status);
+    gambarRiwayatInbox(hasil.files);
+    aturPengulang(hasil.status.aktif);
+  }
+
+  async function muatInbox() {
+    try {
+      terapkanInbox(await panggilApi('/api/inbox'));
+    } catch (err) {
+      pesan(err.message, true);
+    }
+  }
+
+  // Saklar "Pantau folder otomatis"
+  document.getElementById('oto-saklar-pantau').addEventListener('change', async function (e) {
+    const saklar = e.target;
+    saklar.disabled = true;
+    try {
+      terapkanInbox(await panggilApi('/api/inbox/toggle', { aktif: saklar.checked }));
+      pesan(saklar.checked ? 'Pemantau folder dinyalakan.' : 'Pemantau folder dimatikan.');
+    } catch (err) {
+      saklar.checked = !saklar.checked;
+      pesan(err.message, true);
+    } finally {
+      saklar.disabled = false;
+    }
+  });
+
+  // Tombol "Cek sekarang": proses SATU file sekarang juga (walau saklar mati)
+  document.getElementById('oto-cek-sekarang').addEventListener('click', async function (e) {
+    const tombol = e.target;
+    tombol.disabled = true;
+    tombol.textContent = 'Memproses… (LLM bisa beberapa menit)';
+    try {
+      const hasil = await panggilApi('/api/inbox/check', {});
+      terapkanInbox(hasil);
+      const h = hasil.hasil;
+      if (h.status === 'Diproses') {
+        pesan(`${h.file}: ${h.pesan}`);
+      } else if (h.status === 'Gagal') {
+        pesan(`${h.file}: ${h.pesan}`, true);
+      } else {
+        pesan(h.pesan);
+      }
+      // Tiga panel lama ikut diperbarui (rapat dan keputusan baru)
+      if (typeof loadState === 'function') {
+        await loadState();
+      }
+    } catch (err) {
+      pesan(err.message, true);
+    } finally {
+      tombol.disabled = false;
+      tombol.textContent = 'Cek sekarang';
+    }
+  });
+
+  // =====================================================================
   // TAB ANGGOTA TIM
   // =====================================================================
 
@@ -816,4 +974,5 @@
   // ---------- Muat data awal ----------
   muatAnggota();
   muatPengumuman();
+  muatInbox();
 })();
