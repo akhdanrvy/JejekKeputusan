@@ -1,0 +1,352 @@
+{
+  "model": "qwen3:4b",
+  "ekstraksi": [
+    {
+      "catatan": "rapat-1",
+      "prediksi": [
+        "Disepakati acara diadakan pada 13 Desember di Aula Barat.",
+        "Konsumsi menggunakan Katering A.",
+        "Rina ditunjuk sebagai pembawa acara."
+      ],
+      "benar": 3,
+      "jumlah_benar_emas": 3,
+      "detik": 16.5
+    },
+    {
+      "catatan": "rapat-2",
+      "prediksi": [
+        "Anggaran dekorasi ditetapkan sebesar Rp5 juta.",
+        "Publikasi dilakukan lewat Instagram dan poster kampus, mulai 1 Desember.",
+        "Harga tiket disepakati Rp50.00:000."
+      ],
+      "benar": 3,
+      "jumlah_benar_emas": 3,
+      "detik": 15.1
+    },
+    {
+      "catatan": "rapat-3",
+      "prediksi": [
+        "Tanggal acara diganti menjadi 20 Desember karena aula dipakai ujian.",
+        "Konsumsi tetap menggunakan Katering A.",
+        "Anggaran dekorasi direvisi menjadi Rp7 juta, menggantikan keputusan rapat 2.",
+        "Progres dekorasi: sketsa pangg: 60 persen.",
+        "Panitia memakai kemeja batik saat acara."
+      ],
+      "benar": 4,
+      "jumlah_benar_emas": 4,
+      "detik": 23.9
+    },
+    {
+      "catatan": "rapat-4",
+      "prediksi": [
+        "Lokasi dipindah ke Gedung Serbaguna; keputusan lokasi sebelumnya tidak berlaku.",
+        "Kuota peserta dibatasi 200 orang. Batas pendaftaran peserta 10 Desember. Humas melaporkan sudah 120 orang mendaftar.",
+        "Usulan doorprize dari sponsor masih ditunggu konfirmasinya. Dokumentasi dipegang divisi media."
+      ],
+      "benar": 3,
+      "jumlah_benar_emas": 4,
+      "detik": 19.8
+    }
+  ],
+  "label": [
+    {
+      "id": "S1",
+      "benar": "Sama",
+      "tebakan": "Sama",
+      "lewat_llm": false,
+      "alasan": "Keputusan baru mengulang pilihan yang telah disepakati sebelumnya."
+    },
+    {
+      "id": "S2",
+      "benar": "Sama",
+      "tebakan": "Sama",
+      "lewat_llm": false,
+      "alasan": "Keputusan baru mengulang pilihan yang telah disepakati sebelumnya."
+    },
+    {
+      "id": "S3",
+      "benar": "Sama",
+      "tebakan": "Sama",
+      "lewat_llm": false,
+      "alasan": "Keputusan baru mengulang pilihan yang telah disepakati sebelumnya."
+    },
+    {
+      "id": "S4",
+      "benar": "Sama",
+      "tebakan": "Sama",
+      "lewat_llm": true,
+      "alasan": "Kedua keputusan menyatakan bahwa Rina ditunjuk sebagai pembawa acara, hanya berbeda dalam struktur kalimat dan penekanan pada 'sesuai kesepakatan sebelumnya' yang tidak mengubah makna inti keputusan."
+    },
+    {
+      "id": "S5",
+      "benar": "Sama",
+      "tebakan": "Sama",
+      "lewat_llm": true,
+      "alasan": "Kedua keputusan menyatakan bahwa panitia menggunakan kemeja batik sebagai dresscode. Perbedaan hanya pada struktur kalimat dan penekanan, tetapi makna inti sama: panitia memakai kemeja batik saat acara."
+    },
+    {
+      "id": "S6",
+      "benar": "Sama",
+      "tebakan": "Sama",
+      "lewat_llm": true,
+      "alasan": "Kedua keputusan memiliki isi yang sama, yaitu harga tiket Rp50.000. Perbedaan hanya pada struktur kalimat (\"Tiket dijual seharga Rp50.000\" vs \"Harga tiket Rp5.000\"), tetapi maknanya identik."
+    },
+    {
+      "id": "S7",
+      "benar": "Sama",
+      "tebakan": "Sama",
+      "lewat_llm": true,
+      "alasan": "Kedua keputusan merujuk pada kegiatan rapat yang dilakukan secara rutin pada Senin malam. Perbedaan hanya terletak pada frasa 'rapat koordinasi rutin' (BARU) dan 'panitia rapat rutin' (LAMA), tetapi konteks dan tujuan utamanya tetap sama, yaitu rapat rutin yang dilakukan setiap Senin malam. Tidak ada perubahan signifikan dalam isi keputusan."
+    },
+    {
+      "id": "S8",
+      "benar": "Sama",
+      "tebakan": "Sama",
+      "lewat_llm": false,
+      "alasan": "Keputusan baru mengulang pilihan yang telah disepakati sebelumnya."
+    },
+    {
+      "id": "M1",
+      "benar": "Memperbarui",
+      "tebakan": "Memperbarui",
+      "lewat_llm": false,
+      "alasan": "Catatan baru secara eksplisit menyebut penggantian keputusan sebelumnya."
+    },
+    {
+      "id": "M2",
+      "benar": "Memperbarui",
+      "tebakan": "Memperbarui",
+      "lewat_llm": false,
+      "alasan": "Catatan baru secara eksplisit menyebut penggantian keputusan sebelumnya."
+    },
+    {
+      "id": "M3",
+      "benar": "Memperbarui",
+      "tebakan": "Memperbarui",
+      "lewat_llm": false,
+      "alasan": "Catatan baru secara eksplisit menyebut penggantian keputusan sebelumnya."
+    },
+    {
+      "id": "M4",
+      "benar": "Memperbarui",
+      "tebakan": "Memperbarui",
+      "lewat_llm": false,
+      "alasan": "Catatan baru secara eksplisit menyebut penggantian keputusan sebelumnya."
+    },
+    {
+      "id": "M5",
+      "benar": "Memperbarui",
+      "tebakan": "Bertentangan",
+      "lewat_llm": false,
+      "alasan": "Nilai atau tanggal berbeda dari keputusan lama, tanpa penyebutan penggantian yang eksplisit."
+    },
+    {
+      "id": "M6",
+      "benar": "Memperbarui",
+      "tebakan": "Memperbarui",
+      "lewat_llm": false,
+      "alasan": "Catatan baru secara eksplisit menyebut penggantian keputusan sebelumnya."
+    },
+    {
+      "id": "M7",
+      "benar": "Memperbarui",
+      "tebakan": "Bertentangan",
+      "lewat_llm": false,
+      "alasan": "Nilai atau tanggal berbeda dari keputusan lama, tanpa penyebutan penggantian yang eksplisit."
+    },
+    {
+      "id": "M8",
+      "benar": "Memperbarui",
+      "tebakan": "Baru",
+      "lewat_llm": true,
+      "alasan": "Keputusan lama menyebutkan panitia memakai kemeja batik, sedangkan keputusan baru menyebutkan seragam panitia diubah menjadi kaos hitam. Kedua keputusan tidak mengganti isi yang sama, melainkan mengubah seragam panitia menjadi kaos hitam yang berbeda dari kemeja batik. Tidak ada indikasi penggantian eksplisit atau bertentangan."
+    },
+    {
+      "id": "B1",
+      "benar": "Bertentangan",
+      "tebakan": "Bertentangan",
+      "lewat_llm": false,
+      "alasan": "Nilai atau tanggal berbeda dari keputusan lama, tanpa penyebutan penggantian yang eksplisit."
+    },
+    {
+      "id": "B2",
+      "benar": "Bertentangan",
+      "tebakan": "Bertentangan",
+      "lewat_llm": false,
+      "alasan": "Nilai atau tanggal berbeda dari keputusan lama, tanpa penyebutan penggantian yang eksplisit."
+    },
+    {
+      "id": "B3",
+      "benar": "Bertentangan",
+      "tebakan": "Memperbarui",
+      "lewat_llm": true,
+      "alasan": "Keputusan lama menyatakan lokasi acara di Aula Barat, sedangkan keputusan baru menyatakan lokasi acara di Gedung Serbaguna. Keduanya merujuk pada lokasi yang berbeda, sehingga merupakan penggantian eksplisit dari keputusan lama."
+    },
+    {
+      "id": "B4",
+      "benar": "Bertentangan",
+      "tebakan": "Baru",
+      "lewat_llm": true,
+      "alasan": "Kedua keputusan merujuk pada konsumsi katering, tetapi menggunakan nama katering berbeda (B vs A). Karena nama katering berbeda, ini tidak terkait dengan keputusan lama yang berisi Katering A. Keputusan baru tidak mengganti keputusan lama melainkan mengacu pada katering berbeda."
+    },
+    {
+      "id": "B5",
+      "benar": "Bertentangan",
+      "tebakan": "Bertentangan",
+      "lewat_llm": true,
+      "alasan": "Pembawa acara yang dijelaskan dalam keputusan lama adalah Rina, sedangkan keputusan baru menyatakan bahwa pembawa acara adalah Dimas. Keduanya tidak sama dan tidak dapat berlaku bersama karena hanya ada satu pembawa acara yang valid. Keputusan baru juga tidak secara eksplisit mengganti keputas lama, melainkan mengganti nama yang berbeda."
+    },
+    {
+      "id": "B6",
+      "benar": "Bertentangan",
+      "tebakan": "Memperbarui",
+      "lewat_llm": true,
+      "alasan": "Keputusan lama menyatakan harga tiket Rp50.000, sedangkan keputusan baru menyatakan tiket masuk gratis untuk semua peserta. Keduanya mengganti kondisi yang berbeda (harga vs. gratis) sehingga merupakan penggantian eksplisit dari keputusan lama."
+    },
+    {
+      "id": "B7",
+      "benar": "Bertentangan",
+      "tebakan": "Memperbarui",
+      "lewat_llm": true,
+      "alasan": "Keputusan lama menyebutkan publikasi dilakukan lewat Instagram dan poster kampus, sedangkan keputusan baru hanya menyebutkan publikasi lewat Instagram. Ini menunjukkan penggantian dari poster kampus ke hanya Instagram, sehingga merupakan pembaruan eksplisit."
+    },
+    {
+      "id": "B8",
+      "benar": "Bertentangan",
+      "tebakan": "Bertentangan",
+      "lewat_llm": false,
+      "alasan": "Nilai atau tanggal berbeda dari keputusan lama, tanpa penyebutan penggantian yang eksplisit."
+    },
+    {
+      "id": "N1",
+      "benar": "Baru",
+      "tebakan": "Baru",
+      "lewat_llm": true,
+      "alasan": "Dokumentasi dipegang divisi media dan Konsumsi menggunakan Katering A adalah dua keputusan yang tidak terkait. Tidak ada hubungan langsung antara divisi media dengan katering, sehingga tidak ada penggantian atau konflik yang terjadi."
+    },
+    {
+      "id": "N2",
+      "benar": "Baru",
+      "tebakan": "Baru",
+      "lewat_llm": true,
+      "alasan": "Keputusan baru tentang pembuatan grup WhatsApp untuk relawan tidak terkait dengan keputusan lama yang menyebutkan lokasi acara di Aula Barat. Keduanya berbeda dalam konteks dan tujuan, sehingga tidak ada hubungan langsung."
+    },
+    {
+      "id": "N3",
+      "benar": "Baru",
+      "tebakan": "Baru",
+      "lewat_llm": true,
+      "alasan": "Keputusan lama berisi informasi tentang penunjukan Rina sebagai pembawa acara, sedangkan keputusan baru berisi informasi tentang pengiriman sertifikat peserta lewat email. Keduanya tidak terkait secara konten dan tidak ada hubungan yang jelas antara keduanya."
+    },
+    {
+      "id": "N4",
+      "benar": "Baru",
+      "tebakan": "Baru",
+      "lewat_llm": true,
+      "alasan": "Kedua keputusan tidak terkait karena topik yang dibahas berbeda. Keputusan lama berbicara tentang pakaian panitia (kemeja batik), sedangkan keputusan baru berbicara tentang doorprize yang disediakan oleh sponsor. Tidak ada hubungan konteks atau isu yang saling mengganti atau bertentangan."
+    },
+    {
+      "id": "N5",
+      "benar": "Baru",
+      "tebakan": "Baru",
+      "lewat_llm": true,
+      "alasan": "Keputusan lama berbicara tentang cara publikasi (Instagram dan poster kampus), sedangkan keputusan baru berbicara tentang lokasi parkir peserta (lapangan timur). Keduanya tidak terkait dalam konteks dan tujuan, sehingga tidak ada hubungan langsung antara keputusan lama dan baru."
+    },
+    {
+      "id": "N6",
+      "benar": "Baru",
+      "tebakan": "Baru",
+      "lewat_llm": true,
+      "alasan": "Kuota peserta 200 orang adalah keputusan baru yang tidak terkait dengan keputusan lama tentang konsumsi menggunakan Katering A. Keduanya berbeda dalam konteks dan isi, sehingga tidak ada hubungan langsung."
+    },
+    {
+      "id": "N7",
+      "benar": "Baru",
+      "tebakan": "Baru",
+      "lewat_llm": true,
+      "alasan": "Keputusan lama berisi informasi tentang harga tiket (Rp50.000), sedangkan keputusan baru berisi informasi tentang waktu pelaksanaan gladi bersih (sehari sebelum acara). Keduanya tidak terkait karena topik yang dibahas berbeda: harga tiket vs. waktu gladi bersih."
+    },
+    {
+      "id": "N8",
+      "benar": "Baru",
+      "tebakan": "Baru",
+      "lewat_llm": true,
+      "alasan": "Keputusan lama (Dekorasi bertema hijau alam) tidak terkait dengan keputusan baru (Divisi keamanan berkoordinasi dengan satpam kampus). Keduanya berbeda dalam topik dan tujuan, sehingga tidak ada hubungan langsung."
+    }
+  ],
+  "draf": [
+    {
+      "id": "D1",
+      "tanggal_benar": "2026-12-20",
+      "tanggal_draf": "2026-12-20",
+      "ada_acara": true,
+      "sumber": "llm",
+      "subjek": "Perubahan Waktu Acara - Rapat Panitia #3",
+      "isi": "Halo tim,\n\nBerdasarkan keputusan rapat panitia #3 yang diadakan pada 24 November 2026, waktu acara telah diubah dari 13 Desember menjadi 20 Desember.\n\nSalam,\nJejakKeputusan",
+      "benar": true
+    },
+    {
+      "id": "D2",
+      "tanggal_benar": "2026-12-18",
+      "tanggal_draf": "2026-12-18",
+      "ada_acara": true,
+      "sumber": "llm",
+      "subjek": "Perubahan keputusan gladi bersih",
+      "isi": "Halo tim,\n\nKeputusan gladi bersih telah diubah dari tanggal 19 Desember menjadi 18 Desember pukul 15.00, sesuai keputusan Rapat Panitia #4 pada tanggal 1 Desember 2026.\n\nSalam,\nJejakKeputusan",
+      "benar": true
+    },
+    {
+      "id": "D3",
+      "tanggal_benar": "2027-01-05",
+      "tanggal_draf": "2027-01-05",
+      "ada_acara": false,
+      "sumber": "llm",
+      "subjek": "Perubahan keputusan rapat pleno",
+      "isi": "Halo tim,\n\nKeputusan rapat pleno telah diubah dari tanggal 28 Desember menjadi 5 Januari, sesuai keputusan Rapat Panitia #5 pada 10 Desember 2026. Perubahan ini diputuskan dalam rapat terakhir dan berlaku mulai tanggal tersebut.\n\nSalam,\nJejakKeputusan",
+      "benar": false
+    },
+    {
+      "id": "D4",
+      "tanggal_benar": "2026-12-12",
+      "tanggal_draf": "2026-12-12",
+      "ada_acara": false,
+      "sumber": "llm",
+      "subjek": "Perubahan Batas Pendaftaran - Rapat Panitia #5",
+      "isi": "Halo tim,\n\nBatas pendaftaran telah diubah dari 10 Desember menjadi 12 Desember berdasarkan keputusan Rapat Panitia #5 pada tanggal 8 Desember 2026.\n\nSalam,\nJejakKeputusan",
+      "benar": false
+    },
+    {
+      "id": "D5",
+      "tanggal_benar": "2026-12-19",
+      "tanggal_draf": "2026-12-19",
+      "ada_acara": true,
+      "sumber": "llm",
+      "subjek": "Perubahan keputusan rapat: Technical meeting",
+      "isi": "Halo tim,\n\nKeputusan rapat panitia terkait Technical meeting telah diubah. Kegiatan sebelumnya berlangsung pada 18 Desember 2026, kini digeser ke Sabtu, 19 Desember 2026, pukul 09.00 di Aula Barat. Perubahan ini diputuskan dalam Rapat Panitia #5 pada tanggal 8 Desember 2026.\n\nSalam,\nJejakKeputusan",
+      "benar": true
+    },
+    {
+      "id": "D6",
+      "tanggal_benar": "",
+      "tanggal_draf": "",
+      "ada_acara": false,
+      "sumber": "llm",
+      "subjek": "Pengumuman Perubahan Keputusan Rapat: Anggaran Dekorasi",
+      "isi": "Halo tim,\n\nAnggaran dekorasi telah diperbarui dari Rp5 juta menjadi Rp7 juta berdasarkan keputusan Rapat Panitia #3 yang diadakan pada tanggal 24 November 2026.\n\nSalam,\nJejakKeputusan",
+      "benar": true
+    }
+  ],
+  "ringkasan": {
+    "Model": "qwen3:4b",
+    "Keputusan terambil benar (%)": 93,
+    "Label benar (%)": 78,
+    "Konflik tertangkap (%)": 50,
+    "Tanggal draf benar (%)": 67,
+    "Waktu per catatan (detik)": 18.8,
+    "RAM (GB)": 3.2,
+    "Presisi konflik (%)": 67,
+    "Ekstraksi presisi (%)": 93,
+    "Ekstraksi recall (%)": 93,
+    "Panggilan LLM gagal": "0/28"
+  }
+}

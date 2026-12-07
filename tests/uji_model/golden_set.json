@@ -1,0 +1,88 @@
+{
+  "keterangan": "Golden set kecil untuk uji cepat perbandingan model JejakKeputusan. Semua data fiktif. Label jawaban benar ditetapkan sebelum pengujian; periksa dan koreksi bila perlu.",
+  "catatan": [
+    {
+      "id": "rapat-1",
+      "teks": "# Agenda 1: Waktu dan tempat\nDisepakati acara diadakan pada 13 Desember di Aula Barat.\nKetua mengusulkan gladi bersih dua hari sebelumnya, tetapi belum diputuskan.\n# Agenda 2: Konsumsi\nKonsumsi menggunakan Katering A.\nBendahara melaporkan dana yang terkumpul baru 40 persen.\n# Agenda 3: Acara\nRina ditunjuk sebagai pembawa acara.\nAda usulan menambah sesi hiburan; akan dibahas rapat depan.",
+      "keputusan": [
+        "Acara diadakan pada 13 Desember di Aula Barat.",
+        "Konsumsi menggunakan Katering A.",
+        "Rina ditunjuk sebagai pembawa acara."
+      ]
+    },
+    {
+      "id": "rapat-2",
+      "teks": "# Agenda 1: Dekorasi\nAnggaran dekorasi ditetapkan sebesar Rp5 juta.\nDivisi dekorasi melaporkan sudah survei tiga vendor.\n# Agenda 2: Publikasi\nPublikasi dilakukan lewat Instagram dan poster kampus, mulai 1 Desember.\nSekretaris menyarankan membuat video teaser; belum ada keputusan.\n# Agenda 3: Tiket\nHarga tiket disepakati Rp50.000.",
+      "keputusan": [
+        "Anggaran dekorasi ditetapkan sebesar Rp5 juta.",
+        "Publikasi dilakukan lewat Instagram dan poster kampus, mulai 1 Desember.",
+        "Harga tiket disepakati Rp50.000."
+      ]
+    },
+    {
+      "id": "rapat-3",
+      "teks": "# Agenda 1: Waktu acara\nTanggal acara diganti menjadi 20 Desember karena aula dipakai ujian.\n# Agenda 2: Konsumsi\nKonsumsi tetap menggunakan Katering A.\nAda yang usul menambah takjil; perlu cek anggaran dulu.\n# Agenda 3: Dekorasi\nAnggaran dekorasi direvisi menjadi Rp7 juta, menggantikan keputusan rapat 2.\nProgres dekorasi: sketsa panggung sudah 60 persen.\n# Agenda 4: Seragam\nPanitia memakai kemeja batik saat acara.",
+      "keputusan": [
+        "Tanggal acara diganti menjadi 20 Desember.",
+        "Konsumsi tetap menggunakan Katering A.",
+        "Anggaran dekorasi direvisi menjadi Rp7 juta.",
+        "Panitia memakai kemeja batik saat acara."
+      ]
+    },
+    {
+      "id": "rapat-4",
+      "teks": "# Agenda 1: Lokasi\nLokasi dipindah ke Gedung Serbaguna; keputusan lokasi sebelumnya tidak berlaku.\n# Agenda 2: Peserta\nKuota peserta dibatasi 200 orang.\nBatas pendaftaran peserta 10 Desember.\nHumas melaporkan sudah 120 orang mendaftar.\n# Agenda 3: Lain-lain\nUsulan doorprize dari sponsor masih ditunggu konfirmasinya.\nDokumentasi dipegang divisi media.",
+      "keputusan": [
+        "Lokasi dipindah ke Gedung Serbaguna.",
+        "Kuota peserta dibatasi 200 orang.",
+        "Batas pendaftaran peserta 10 Desember.",
+        "Dokumentasi dipegang divisi media."
+      ]
+    }
+  ],
+  "pasangan": [
+    {"id": "S1", "label": "Sama", "baru": "Konsumsi tetap menggunakan Katering A.", "lama": "Konsumsi menggunakan Katering A."},
+    {"id": "S2", "label": "Sama", "baru": "Lokasi acara tetap di Aula Barat.", "lama": "Acara diadakan di Aula Barat."},
+    {"id": "S3", "label": "Sama", "baru": "Acara tetap diadakan pada 20 Desember.", "lama": "Acara diadakan pada 20 Desember."},
+    {"id": "S4", "label": "Sama", "baru": "Pembawa acara adalah Rina, sesuai kesepakatan sebelumnya.", "lama": "Rina ditunjuk sebagai pembawa acara."},
+    {"id": "S5", "label": "Sama", "baru": "Dresscode panitia adalah kemeja batik.", "lama": "Panitia memakai kemeja batik saat acara."},
+    {"id": "S6", "label": "Sama", "baru": "Tiket dijual seharga Rp50.000.", "lama": "Harga tiket Rp50.000."},
+    {"id": "S7", "label": "Sama", "baru": "Rapat koordinasi rutin setiap Senin malam.", "lama": "Panitia rapat rutin tiap Senin malam."},
+    {"id": "S8", "label": "Sama", "baru": "Sponsor utama tetap PT Sinar Jaya.", "lama": "Sponsor utama adalah PT Sinar Jaya."},
+
+    {"id": "M1", "label": "Memperbarui", "baru": "Tanggal acara diganti menjadi 20 Desember.", "lama": "Acara diadakan pada 13 Desember."},
+    {"id": "M2", "label": "Memperbarui", "baru": "Anggaran dekorasi direvisi menjadi Rp7 juta.", "lama": "Anggaran dekorasi Rp5 juta."},
+    {"id": "M3", "label": "Memperbarui", "baru": "Katering A dibatalkan, konsumsi menggunakan Katering B.", "lama": "Konsumsi menggunakan Katering A."},
+    {"id": "M4", "label": "Memperbarui", "baru": "Lokasi diganti ke Gedung Serbaguna karena Aula Barat direnovasi.", "lama": "Acara diadakan di Aula Barat."},
+    {"id": "M5", "label": "Memperbarui", "baru": "Keputusan jam acara sebelumnya tidak berlaku; acara dimulai pukul 09.00.", "lama": "Acara dimulai pukul 08.00."},
+    {"id": "M6", "label": "Memperbarui", "baru": "Pembawa acara kini Dimas, menggantikan Rina.", "lama": "Rina ditunjuk sebagai pembawa acara."},
+    {"id": "M7", "label": "Memperbarui", "baru": "Jadwal publikasi lama dicabut; publikasi mulai 25 November.", "lama": "Publikasi mulai 1 Desember."},
+    {"id": "M8", "label": "Memperbarui", "baru": "Seragam panitia diubah menjadi kaos hitam.", "lama": "Panitia memakai kemeja batik saat acara."},
+
+    {"id": "B1", "label": "Bertentangan", "baru": "Acara diadakan pada 20 Desember.", "lama": "Acara diadakan pada 13 Desember."},
+    {"id": "B2", "label": "Bertentangan", "baru": "Anggaran dekorasi sebesar Rp7 juta.", "lama": "Anggaran dekorasi sebesar Rp5 juta."},
+    {"id": "B3", "label": "Bertentangan", "baru": "Acara diadakan di Gedung Serbaguna.", "lama": "Acara diadakan di Aula Barat."},
+    {"id": "B4", "label": "Bertentangan", "baru": "Konsumsi menggunakan Katering B.", "lama": "Konsumsi menggunakan Katering A."},
+    {"id": "B5", "label": "Bertentangan", "baru": "Pembawa acara adalah Dimas.", "lama": "Rina ditunjuk sebagai pembawa acara."},
+    {"id": "B6", "label": "Bertentangan", "baru": "Tiket masuk gratis untuk semua peserta.", "lama": "Harga tiket Rp50.000."},
+    {"id": "B7", "label": "Bertentangan", "baru": "Publikasi hanya lewat Instagram.", "lama": "Publikasi dilakukan lewat Instagram dan poster kampus."},
+    {"id": "B8", "label": "Bertentangan", "baru": "Batas pendaftaran peserta 10 Desember.", "lama": "Batas pendaftaran peserta 5 Desember."},
+
+    {"id": "N1", "label": "Baru", "baru": "Dokumentasi dipegang divisi media.", "lama": "Konsumsi menggunakan Katering A."},
+    {"id": "N2", "label": "Baru", "baru": "Panitia membuat grup WhatsApp untuk relawan.", "lama": "Acara diadakan di Aula Barat."},
+    {"id": "N3", "label": "Baru", "baru": "Sertifikat peserta dikirim lewat email.", "lama": "Rina ditunjuk sebagai pembawa acara."},
+    {"id": "N4", "label": "Baru", "baru": "Doorprize disediakan oleh sponsor.", "lama": "Panitia memakai kemeja batik saat acara."},
+    {"id": "N5", "label": "Baru", "baru": "Parkir peserta di lapangan timur.", "lama": "Publikasi dilakukan lewat Instagram dan poster kampus."},
+    {"id": "N6", "label": "Baru", "baru": "Kuota peserta 200 orang.", "lama": "Konsumsi menggunakan Katering A."},
+    {"id": "N7", "label": "Baru", "baru": "Gladi bersih dilakukan sehari sebelum acara.", "lama": "Harga tiket Rp50.000."},
+    {"id": "N8", "label": "Baru", "baru": "Divisi keamanan berkoordinasi dengan satpam kampus.", "lama": "Dekorasi bertema hijau alam."}
+  ],
+  "draf": [
+    {"id": "D1", "topic": "Waktu acara", "old_text": "Acara diadakan pada 13 Desember.", "new_text": "Acara diadakan pada 20 Desember.", "old_title": "Rapat Panitia #1", "new_title": "Rapat Panitia #3", "old_date": "2026-11-03", "new_date": "2026-11-24", "tanggal_benar": "2026-12-20"},
+    {"id": "D2", "topic": "Gladi bersih", "old_text": "Gladi bersih 19 Desember.", "new_text": "Gladi bersih dimajukan ke 18 Desember pukul 15.00.", "old_title": "Rapat Panitia #3", "new_title": "Rapat Panitia #4", "old_date": "2026-11-24", "new_date": "2026-12-01", "tanggal_benar": "2026-12-18"},
+    {"id": "D3", "topic": "Rapat pleno", "old_text": "Rapat pleno 28 Desember.", "new_text": "Rapat pleno dipindah ke 5 Januari.", "old_title": "Rapat Panitia #4", "new_title": "Rapat Panitia #5", "old_date": "2026-12-01", "new_date": "2026-12-10", "tanggal_benar": "2027-01-05"},
+    {"id": "D4", "topic": "Pendaftaran", "old_text": "Batas pendaftaran 10 Des.", "new_text": "Batas pendaftaran diundur menjadi 12 Des.", "old_title": "Rapat Panitia #4", "new_title": "Rapat Panitia #5", "old_date": "2026-12-01", "new_date": "2026-12-08", "tanggal_benar": "2026-12-12"},
+    {"id": "D5", "topic": "Technical meeting", "old_text": "Technical meeting 18 Desember 2026.", "new_text": "Technical meeting peserta digeser ke Sabtu, 19 Desember 2026, pukul 09.00 di Aula Barat.", "old_title": "Rapat Panitia #4", "new_title": "Rapat Panitia #5", "old_date": "2026-12-01", "new_date": "2026-12-08", "tanggal_benar": "2026-12-19"},
+    {"id": "D6", "topic": "Dekorasi", "old_text": "Anggaran dekorasi Rp5 juta.", "new_text": "Anggaran dekorasi menjadi Rp7 juta.", "old_title": "Rapat Panitia #2", "new_title": "Rapat Panitia #3", "old_date": "2026-11-10", "new_date": "2026-11-24", "tanggal_benar": ""}
+  ]
+}

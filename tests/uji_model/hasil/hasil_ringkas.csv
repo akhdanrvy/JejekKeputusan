@@ -1,0 +1,7 @@
+﻿Model,Keputusan terambil benar (%),Label benar (%),Konflik tertangkap (%),Tanggal draf benar (%),Waktu per catatan (detik),RAM (GB),Presisi konflik (%),Ekstraksi presisi (%),Ekstraksi recall (%),Panggilan LLM gagal
+Aturan saja (tanpa LLM),67,53,100,100,0.0,-,35,69,64,0/0
+qwen3:4b,93,78,50,67,18.8,3.2,67,93,93,0/28
+qwen3.5:4b,89,72,62,83,19.2,3.1,45,92,86,0/28
+qwen3.5:9b,100,91,100,67,33.7,6.2,73,100,100,0/28
+gemma4:e4b,96,84,62,83,12.6,2.0,71,100,93,0/28
+llama3.2:3b,90,56,38,83,14.7,2.6,60,87,93,0/28

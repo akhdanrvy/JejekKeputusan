@@ -1,0 +1,353 @@
+{
+  "model": "llama3.2:3b",
+  "ekstraksi": [
+    {
+      "catatan": "rapat-1",
+      "prediksi": [
+        "Disepakati acara diadakan pada 13 Desember di Aula Barat.",
+        "Konsumsi menggunakan Katering A.",
+        "Rina ditunjuk sebagai pembawa acara."
+      ],
+      "benar": 3,
+      "jumlah_benar_emas": 3,
+      "detik": 12.9
+    },
+    {
+      "catatan": "rapat-2",
+      "prediksi": [
+        "Anggaran dekorasi ditetapkan sebesar Rp5 juta.",
+        "Publikasi dilakukan lewat Instagram dan poster kampus, mulai 1 Desember.",
+        "Harga tiket disepakati Rp50.000."
+      ],
+      "benar": 3,
+      "jumlah_benar_emas": 3,
+      "detik": 12.2
+    },
+    {
+      "catatan": "rapat-3",
+      "prediksi": [
+        "Tanggal acara diganti menjadi 20 Desember karena aula dipakai ujian.",
+        "Konsumsi tetap menggunakan Katering A.",
+        "Ada yang usul menambah takjil; perlu cek anggaran dulu.",
+        "Anggaran dekorasi direvisi menjadi Rp7 juta, menggantikan keputusan rapat 2.",
+        "Panitia memakai kemeja batik saat acara."
+      ],
+      "benar": 4,
+      "jumlah_benar_emas": 4,
+      "detik": 18.6
+    },
+    {
+      "catatan": "rapat-4",
+      "prediksi": [
+        "Lokasi dipindah ke Gedung Serbaguna; keputusan lokasi sebelumnya tidak berlaku.",
+        "Kuota peserta dibatasi 200 orang.",
+        "Batas pendaftaran peserta 10 Desember.",
+        "Usulan doorprize dari sponsor masih ditunggu konfirmasinya."
+      ],
+      "benar": 3,
+      "jumlah_benar_emas": 4,
+      "detik": 15.0
+    }
+  ],
+  "label": [
+    {
+      "id": "S1",
+      "benar": "Sama",
+      "tebakan": "Sama",
+      "lewat_llm": false,
+      "alasan": "Keputusan baru mengulang pilihan yang telah disepakati sebelumnya."
+    },
+    {
+      "id": "S2",
+      "benar": "Sama",
+      "tebakan": "Sama",
+      "lewat_llm": false,
+      "alasan": "Keputusan baru mengulang pilihan yang telah disepakati sebelumnya."
+    },
+    {
+      "id": "S3",
+      "benar": "Sama",
+      "tebakan": "Sama",
+      "lewat_llm": false,
+      "alasan": "Keputusan baru mengulang pilihan yang telah disepakati sebelumnya."
+    },
+    {
+      "id": "S4",
+      "benar": "Sama",
+      "tebakan": "Sama",
+      "lewat_llm": true,
+      "alasan": "Kedua keputusan memiliki isi yang sama, yaitu Rina ditunjuk sebagai pembawa acara."
+    },
+    {
+      "id": "S5",
+      "benar": "Sama",
+      "tebakan": "Sama",
+      "lewat_llm": true,
+      "alasan": "Kedua keputusan memiliki isi yang sama, yaitu 'kemeja batik' untuk dresscode panitia."
+    },
+    {
+      "id": "S6",
+      "benar": "Sama",
+      "tebakan": "Sama",
+      "lewat_llm": true,
+      "alasan": "Isinya sama"
+    },
+    {
+      "id": "S7",
+      "benar": "Sama",
+      "tebakan": "Sama",
+      "lewat_llm": true,
+      "alasan": "Kedua keputusan memiliki isi yang sama, yaitu rapat koordinasi rutin setiap Senin malam."
+    },
+    {
+      "id": "S8",
+      "benar": "Sama",
+      "tebakan": "Sama",
+      "lewat_llm": false,
+      "alasan": "Keputusan baru mengulang pilihan yang telah disepakati sebelumnya."
+    },
+    {
+      "id": "M1",
+      "benar": "Memperbarui",
+      "tebakan": "Memperbarui",
+      "lewat_llm": false,
+      "alasan": "Catatan baru secara eksplisit menyebut penggantian keputusan sebelumnya."
+    },
+    {
+      "id": "M2",
+      "benar": "Memperbarui",
+      "tebakan": "Memperbarui",
+      "lewat_llm": false,
+      "alasan": "Catatan baru secara eksplisit menyebut penggantian keputusan sebelumnya."
+    },
+    {
+      "id": "M3",
+      "benar": "Memperbarui",
+      "tebakan": "Memperbarui",
+      "lewat_llm": false,
+      "alasan": "Catatan baru secara eksplisit menyebut penggantian keputusan sebelumnya."
+    },
+    {
+      "id": "M4",
+      "benar": "Memperbarui",
+      "tebakan": "Memperbarui",
+      "lewat_llm": false,
+      "alasan": "Catatan baru secara eksplisit menyebut penggantian keputusan sebelumnya."
+    },
+    {
+      "id": "M5",
+      "benar": "Memperbarui",
+      "tebakan": "Bertentangan",
+      "lewat_llm": false,
+      "alasan": "Nilai atau tanggal berbeda dari keputusan lama, tanpa penyebutan penggantian yang eksplisit."
+    },
+    {
+      "id": "M6",
+      "benar": "Memperbarui",
+      "tebakan": "Memperbarui",
+      "lewat_llm": false,
+      "alasan": "Catatan baru secara eksplisit menyebut penggantian keputusan sebelumnya."
+    },
+    {
+      "id": "M7",
+      "benar": "Memperbarui",
+      "tebakan": "Bertentangan",
+      "lewat_llm": false,
+      "alasan": "Nilai atau tanggal berbeda dari keputusan lama, tanpa penyebutan penggantian yang eksplisit."
+    },
+    {
+      "id": "M8",
+      "benar": "Memperbarui",
+      "tebakan": "Memperbarui",
+      "lewat_llm": true,
+      "alasan": "Seragam panitia diubah menjadi kaos hitam menggantikan kemeja batik"
+    },
+    {
+      "id": "B1",
+      "benar": "Bertentangan",
+      "tebakan": "Bertentangan",
+      "lewat_llm": false,
+      "alasan": "Nilai atau tanggal berbeda dari keputusan lama, tanpa penyebutan penggantian yang eksplisit."
+    },
+    {
+      "id": "B2",
+      "benar": "Bertentangan",
+      "tebakan": "Bertentangan",
+      "lewat_llm": false,
+      "alasan": "Nilai atau tanggal berbeda dari keputusan lama, tanpa penyebutan penggantian yang eksplisit."
+    },
+    {
+      "id": "B3",
+      "benar": "Bertentangan",
+      "tebakan": "Memperbarui",
+      "lewat_llm": true,
+      "alasan": "Acara diadakan di Gedung Serbaguna menggantikan keputusan lama yang menyatakan acara diadakan di Aula Barat"
+    },
+    {
+      "id": "B4",
+      "benar": "Bertentangan",
+      "tebakan": "Baru",
+      "lewat_llm": true,
+      "alasan": "Konsumsi menggunakan Katering B"
+    },
+    {
+      "id": "B5",
+      "benar": "Bertentangan",
+      "tebakan": "Memperbarui",
+      "lewat_llm": true,
+      "alasan": "Karena lama dan baru memiliki keputusan yang sama, yaitu pembawa acara adalah Dimas"
+    },
+    {
+      "id": "B6",
+      "benar": "Bertentangan",
+      "tebakan": "Memperbarui",
+      "lewat_llm": true,
+      "alasan": "Karena lama dan baru memiliki keputusan yang sama mengenai harga tiket masuk"
+    },
+    {
+      "id": "B7",
+      "benar": "Bertentangan",
+      "tebakan": "Memperbarui",
+      "lewat_llm": true,
+      "alasan": "Publikasi dilakukan lewat Instagram dan poster kampus, bukan hanya lewat Instagram"
+    },
+    {
+      "id": "B8",
+      "benar": "Bertentangan",
+      "tebakan": "Bertentangan",
+      "lewat_llm": false,
+      "alasan": "Nilai atau tanggal berbeda dari keputusan lama, tanpa penyebutan penggantian yang eksplisit."
+    },
+    {
+      "id": "N1",
+      "benar": "Baru",
+      "tebakan": "Memperbarui",
+      "lewat_llm": true,
+      "alasan": "Dokumentasi dipegang divisi media menggantikan Konsumsi menggunakan Katering A"
+    },
+    {
+      "id": "N2",
+      "benar": "Baru",
+      "tebakan": "Memperbarui",
+      "lewat_llm": true,
+      "alasan": "Acara diadakan di lokasi yang sama, yaitu Aula Barat"
+    },
+    {
+      "id": "N3",
+      "benar": "Baru",
+      "tebakan": "Memperbarui",
+      "lewat_llm": true,
+      "alasan": "Sertifikat peserta dikirim lewat email merupakan perubahan dari lama, yaitu Rina ditunjuk sebagai pembawa acara."
+    },
+    {
+      "id": "N4",
+      "benar": "Baru",
+      "tebakan": "Baru",
+      "lewat_llm": true,
+      "alasan": "Doorprize disediakan oleh sponsor"
+    },
+    {
+      "id": "N5",
+      "benar": "Baru",
+      "tebakan": "Memperbarui",
+      "lewat_llm": true,
+      "alasan": "Kedua keputusan mengganti keputusan lama yang sama, yaitu publikasi"
+    },
+    {
+      "id": "N6",
+      "benar": "Baru",
+      "tebakan": "Sama",
+      "lewat_llm": true,
+      "alasan": "Kuota peserta 200 orang sama dengan lama"
+    },
+    {
+      "id": "N7",
+      "benar": "Baru",
+      "tebakan": "Sama",
+      "lewat_llm": true,
+      "alasan": "Kedua keputusan tersebut mengatur waktu pelaksanaan Gladi bersih, yaitu sehari sebelum acara."
+    },
+    {
+      "id": "N8",
+      "benar": "Baru",
+      "tebakan": "Sama",
+      "lewat_llm": true,
+      "alasan": "Kedua keputusan tersebut tidak terkait dengan topik yang sama, yaitu keamanan dan dekorasi kampus."
+    }
+  ],
+  "draf": [
+    {
+      "id": "D1",
+      "tanggal_benar": "2026-12-20",
+      "tanggal_draf": "2026-12-20",
+      "ada_acara": true,
+      "sumber": "llm",
+      "subjek": "Pengumuman Perubahan Keputusan Rapat",
+      "isi": "Halo tim,\n\nSaya ingin membagikan pengumuman perubahan keputusan rapat terkait waktu acara.\n\nKeputusan lama: Acara diadakan pada 13 Desember.\n\nKeputusan baru: Acara diadakan pada 20 Desember.\n\nAcara: \n\n*   Tanggal: 2026-12-20\n*   Jam Mulai: 10:00\n*   Jam Selesai: 15:00\n*   Lokasi: \n*   Judul: \n\nSalam,\nJejakKeputusan",
+      "benar": true
+    },
+    {
+      "id": "D2",
+      "tanggal_benar": "2026-12-18",
+      "tanggal_draf": "2026-12-18",
+      "ada_acara": true,
+      "sumber": "llm",
+      "subjek": "Pengumuman Perubahan Keputusan Rapat",
+      "isi": "Halo tim,\n\nSaya ingin memberitahukan bahwa perubahan keputusan rapat telah disepakati.\n\nKeputusan lama untuk Gladi bersih pada tanggal 19 Desember telah diganti dengan tanggal 18 Desember pukul 15.00.\n\nAcara yang terkait dengan perubahan ini:\n\nTanggal: 2026-12-18\n\nJam Mulai: 15:00\n\nJam Selesai: 16:00\n\nLokasi: \n\nJudul: Gladi Bersih\n\nSalam,\nJejakKeputusan",
+      "benar": true
+    },
+    {
+      "id": "D3",
+      "tanggal_benar": "2027-01-05",
+      "tanggal_draf": "2027-01-05",
+      "ada_acara": true,
+      "sumber": "llm",
+      "subjek": "Pengumuman Perubahan Keputusan Rapat Pleno",
+      "isi": "Halo tim,\n\nSaya ingin menginformasikan bahwa perubahan keputusan rapat pleno telah diputuskan.\n\nKeputusan lama: Rapat pleno 28 Desember.\n\nKeputusan baru: Rapat pleno dipindah ke 5 Januari.\n\nPerubahan ini diputuskan pada Rapat Panitia #5, 10 Desember 2026.\n\nSaya berharap informasi ini dapat membantu.\n\nSalam,\n\nJejakKeputusan",
+      "benar": true
+    },
+    {
+      "id": "D4",
+      "tanggal_benar": "2026-12-12",
+      "tanggal_draf": "2026-12-12",
+      "ada_acara": true,
+      "sumber": "llm",
+      "subjek": "Pengumuman Perubahan Keputusan Rapat",
+      "isi": "Halo tim,\n\nSaya ingin membagikan pengumuman perubahan keputusan rapat terkait pendaftaran.\n\nKeputusan lama: Batas pendaftaran 10 Des.\nKeputusan baru: Batas pendaftaran diundur menjadi 12 Des.\n\nDiputuskan pada Rapat Panitia #5, 8 Desember 2026.\n\nSalam,\nJejakKeputusan",
+      "benar": true
+    },
+    {
+      "id": "D5",
+      "tanggal_benar": "2026-12-19",
+      "tanggal_draf": "2026-12-19",
+      "ada_acara": true,
+      "sumber": "llm",
+      "subjek": "Pengumuman Perubahan Keputusan Rapat",
+      "isi": "Halo tim,\n\nSaya ingin menginformasikan bahwa perubahan keputusan rapat telah diputuskan.\n\nKeputusan lama: Technical meeting 18 Desember 2026.\n\nKeputusan baru: Technical meeting peserta digeser ke Sabtu, 19 Desember 2026, pukul 09.00 di Aula Barat.\n\nAcara:\n\n- Judul: TBA\n\nSalam,\nJejakKeputusan",
+      "benar": true
+    },
+    {
+      "id": "D6",
+      "tanggal_benar": "",
+      "tanggal_draf": "2026-12-25",
+      "ada_acara": true,
+      "sumber": "llm",
+      "subjek": "Pengumuman Perubahan Keputusan Rapat",
+      "isi": "Halo tim,\n\nSaya ingin membagikan pengumuman perubahan keputusan rapat terkait dekorasi.\nKeputusan lama yang ditetapkan pada Rapat Panitia #2, 10 November 2026, adalah Rp5 juta.\nSekarang, keputusan baru yang ditetapkan pada Rapat Panitia #3, 24 November 2026, adalah Rp7 juta.\n\nSaya berharap informasi ini dapat membantu.\nSalam,\nJejakKeputusan",
+      "benar": false
+    }
+  ],
+  "ringkasan": {
+    "Model": "llama3.2:3b",
+    "Keputusan terambil benar (%)": 90,
+    "Label benar (%)": 56,
+    "Konflik tertangkap (%)": 38,
+    "Tanggal draf benar (%)": 83,
+    "Waktu per catatan (detik)": 14.7,
+    "RAM (GB)": 2.6,
+    "Presisi konflik (%)": 60,
+    "Ekstraksi presisi (%)": 87,
+    "Ekstraksi recall (%)": 93,
+    "Panggilan LLM gagal": "0/28"
+  }
+}
